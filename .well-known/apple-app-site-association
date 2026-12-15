@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "NMND2RQBF3.com.universalai.batchshoot"
+        ],
+        "components": [
+          {
+            "/": "/invite.html",
+            "#": "????????????????"
+          }
+        ]
+      }
+    ]
+  }
+}
