@@ -9,7 +9,7 @@
       and the network inventory there: every destination the iOS app can contact must be named on this page.
       Publisher: Universal AI LLC.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcb9ac" />
@@ -747,6 +747,22 @@ main a{color:#6a3df0;text-decoration-color:rgba(122,77,255,.4);text-underline-of
 .site-footer a{color:#4b4154}
 /* end Clip skin */.limits div:last-child:nth-child(odd){grid-column:1/-1}
 .site-header .brand,.site-header nav{background:rgba(255,255,255,.95)!important}
+
+/* Contact form: fills in an email in the visitor's own mail app. Shown only when the page script runs. */
+.ask{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 6px}
+.ask[hidden]{display:none}
+.ask label{display:grid;gap:7px;font-size:14px;font-weight:650;color:var(--ink)}
+.ask label em{font-style:normal}.ask label span{font-weight:500;color:var(--ink-3)}
+.ask .wide,.ask .ask-go,.ask .ask-note{grid-column:1/-1}
+.ask select,.ask input,.ask textarea{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:14px;background:var(--sunken);color:var(--ink);font:inherit;font-size:16px;font-weight:500;transition:border-color .2s,box-shadow .2s,background .2s}
+.ask select{-webkit-appearance:none;appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b4154' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
+.ask textarea{resize:vertical;min-height:120px;line-height:1.45}
+.ask select:focus,.ask input:focus,.ask textarea:focus{outline:0;border-color:var(--focus);background:#fff;box-shadow:0 0 0 4px rgba(122,77,255,.16)}
+.ask textarea.miss{border-color:#d92d4f;box-shadow:0 0 0 4px rgba(217,45,79,.12)}
+.ask-go{justify-self:start;min-height:50px;padding:0 24px;border:0;border-radius:999px;background:linear-gradient(120deg,#f4583f,#e42a50 52%,#b8309c);color:#fff;font:inherit;font-size:16px;font-weight:720;letter-spacing:-.01em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 16px 28px -14px rgba(238,47,85,.75);transition:transform .25s cubic-bezier(.34,1.56,.64,1),filter .2s}
+.ask-go:hover{filter:brightness(1.05)}.ask-go:active{transform:scale(.97)}
+.ask-note{margin:0}
+@media(max-width:560px){.ask{grid-template-columns:1fr}.ask-go{justify-self:stretch}}
 </style>
   </head>
   <body>
@@ -772,11 +788,31 @@ main a{color:#6a3df0;text-decoration-color:rgba(122,77,255,.4);text-underline-of
       <section class="card card--accent" aria-labelledby="contact">
         <h2 id="contact">Contact us</h2>
         <p>
-          Email <a href="mailto:contact+support@universalaillc.com?subject=BatchShoot%20support">contact+support@universalaillc.com</a>. Please include your iPhone model, your
-          iOS version, the length and size of the recording, and what you tapped just before the problem.
+          Email <a href="mailto:contact+support@universalaillc.com?subject=BatchShoot%20support">contact+support@universalaillc.com</a>,
+          or fill this in and we’ll set the email up for you.
         </p>
+        <form class="ask" hidden data-ask novalidate>
+          <label><em>What’s it about?</em>
+            <select name="topic">
+              <option>A problem with a cut</option>
+              <option>My plan or billing</option>
+              <option>My account</option>
+              <option>An idea or request</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label><em>Your iPhone <span>(optional)</span></em>
+            <input name="phone" type="text" maxlength="60" placeholder="iPhone 17, iOS 26" autocomplete="off" />
+          </label>
+          <label class="wide"><em>What happened?</em>
+            <textarea name="what" rows="5" maxlength="1500" placeholder="What you tapped just before, and what BatchShoot showed." required></textarea>
+          </label>
+          <button type="submit" class="ask-go">Open my email app</button>
+          <p class="muted small ask-note" data-ask-note>Your message opens in your own email app, ready to send. Nothing leaves this page until you press send there.</p>
+        </form>
         <p class="muted small">
-          Please don’t attach your videos unless we ask. A screenshot of the message BatchShoot showed is usually enough.
+          Please don’t attach your videos unless we ask. A screenshot of the message BatchShoot showed is usually
+          enough.
         </p>
       </section>
 
@@ -897,5 +933,6 @@ main a{color:#6a3df0;text-decoration-color:rgba(122,77,255,.4);text-underline-of
         <a href="terms.html">Terms</a>
       </div>
     </footer>
-  </body>
+  <script src="contact.js" defer></script>
+</body>
 </html>

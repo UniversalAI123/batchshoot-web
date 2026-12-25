@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <!-- The one script on this page is the inline block at the end of <body>. After ANY change to it run
      python3 ../tools/pin-script-hash.py start.html  or the browser will refuse to run it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-oJyxfCOqX6NpEIaFKZzZGuQcXePMV+v48TnYEV4qC+0='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-uQ8l+NnVWllc4ZtNqMUWJ94DTO7Lwxo9DoTB828tSd8=' 'self'; connect-src https://us.i.posthog.com; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
 <title>Pick your plan · BatchShoot AI</title>
 <meta name="description" content="Pick a BatchShoot AI plan and start free." />
 <meta name="robots" content="noindex" />
@@ -110,7 +110,7 @@ h1,h2,p{margin:0}
 </main>
 <div class="bar"><div class="bar-in">
  <a class="btn" data-go href="https://apps.apple.com/app/apple-store/id6823840814?pt=128096369&amp;ct=website-start&amp;mt=8"><span data-cta>Start 3-day free trial</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
- <p class="then" data-then>Eligible new subscribers get 3 days free, then $49.99 a month.</p>
+ <p class="then" data-then><b>$0 today</b> for eligible new subscribers. Then $49.99 a month after 3 days.</p>
 </div></div>
 <script>
 (function(){
@@ -129,7 +129,7 @@ h1,h2,p{margin:0}
    var on=new Date(Date.now()+TRIAL_DAYS*864e5).toLocaleDateString('en-US',{month:'short',day:'numeric'});
    then.innerHTML='<b>$0 today.</b> Then '+price+' '+per+' from '+on+' unless you cancel.';
    go.setAttribute('href',CHECKOUT+'?plan='+chosen+'&period='+period);
-  }else then.textContent='Eligible new subscribers get '+TRIAL_DAYS+' days free, then '+price+' '+per+'.';
+  }else then.innerHTML='<b>$0 today</b> for eligible new subscribers. Then '+price+' '+per+' after '+TRIAL_DAYS+' days.';
  }
  function choose(id,quiet){
   chosen=id;
@@ -153,5 +153,6 @@ h1,h2,p{margin:0}
  if(/[?&]period=year\b/.test(location.search))bill('year');
 })();
 </script>
+<script src="track.js" defer></script>
 </body>
 </html>

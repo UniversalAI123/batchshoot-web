@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <!-- The one script on this page is the inline block at the end of <body>. Its hash is pinned here: after ANY change
      to that block run  python3 ../tools/pin-script-hash.py index.html  or the browser will refuse to run it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-7iCGkXEspRgZAOdJKR9D71nCAxpG3q4Y0S0vVbr4rkM='; img-src 'self' data:; media-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-O+QdVqczmVouD+85fjifoqd4db4a25JWrPP97xbxGxU=' 'self'; connect-src https://us.i.posthog.com; img-src 'self' data:; media-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
 <title>BatchShoot AI – Product Video Editor for iPhone</title>
 <meta name="description" content="Film it once. Clip cuts the pauses and retakes and hands back a video ready to post. Up to 30 at a time, on your iPhone." />
 <meta name="theme-color" content="#fb6f58" />
@@ -129,8 +129,8 @@ h1 span i{display:inline-block;font-style:normal;padding-bottom:.1em;margin-bott
 }
 .scan{display:none}
 @media(min-width:900px) and (hover:hover){.scan{display:inline-flex}}
-.js .hero .chip-live,.js .hero .lede,.js .hero .cta-row,.js .hero .fine{opacity:0;animation:fade .9s var(--ease) forwards}
-.js .hero .lede{animation-delay:.5s}.js .hero .cta-row{animation-delay:.62s}.js .hero .fine{animation-delay:.74s}
+.js .hero .chip-live,.js .hero .lede,.js .hero .cta-row,.js .hero .fine{opacity:0;animation:fade .7s var(--ease) forwards}
+.js .hero .lede{animation-delay:.28s}.js .hero .cta-row{animation-delay:.36s}.js .hero .fine{animation-delay:.46s}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* The stage under the headline: the phone, Clip, and the things the app does, floating round them. */
@@ -646,11 +646,29 @@ section{padding:clamp(48px,6vw,78px) 0}
 .pill{background:rgba(255,255,255,.93)}
 @media(max-width:720px){
  .mcta{background:rgba(255,255,255,.97)}
- .nav .pill:last-child{transition:opacity .25s,transform .35s var(--spring)}
- body:has(.mcta.show) .nav .pill:last-child{opacity:0;transform:translateY(-8px) scale(.94);pointer-events:none}
+ .nav .pill:last-child .btn{max-width:170px;overflow:hidden;white-space:nowrap;transition:max-width .35s var(--ease),padding .35s var(--ease),opacity .2s}
+ body:has(.mcta.show) .nav .pill:last-child .btn{max-width:0;padding-inline:0;opacity:0;pointer-events:none}
 }
 .tool p{text-wrap:wrap}
 @media(max-width:520px){.plans-card{padding:18px 14px}.plan{gap:11px}.plan .name span{font-size:13.5px;white-space:nowrap}}
+
+/* Phone menu and My plan (Dec 25, late). The menu button shows where the section links are hidden. */
+.menu-btn,.menu{display:none}
+@media(max-width:1020px){.nav .help[href="account.html"]{display:none}}
+@media(max-width:860px){
+ .menu-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+ .menu-btn span{display:block;width:20px;height:2.2px;border-radius:2px;background:currentColor;transition:transform .35s var(--spring),opacity .15s}
+ .nav.open .menu-btn span:nth-child(1){transform:translateY(7.2px) rotate(45deg)}
+ .nav.open .menu-btn span:nth-child(2){opacity:0}
+ .nav.open .menu-btn span:nth-child(3){transform:translateY(-7.2px) rotate(-45deg)}
+ .menu{display:grid;gap:2px;position:absolute;left:14px;right:14px;top:calc(100% + 10px);padding:10px;border-radius:30px;background:rgba(255,255,255,.98);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(60,30,90,.07),0 30px 60px -24px rgba(70,40,120,.55);pointer-events:none;visibility:hidden;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:92% 0;transition:opacity .2s,transform .4s var(--spring),visibility 0s .2s}
+ .nav.open .menu{pointer-events:auto;visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .4s var(--spring),visibility 0s}
+ .menu a{display:flex;align-items:center;min-height:52px;padding:0 18px;border-radius:20px;font-size:17.5px;font-weight:680;letter-spacing:-.02em;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .4s var(--spring),background .15s}
+ .nav.open .menu a{opacity:1;transform:none;transition-delay:calc(40ms + var(--i)*28ms)}
+ .menu a:active{background:var(--violet-soft)}
+ .menu a.btn{justify-content:center;min-height:54px;margin-top:8px;color:#fff;border-radius:999px}
+}
+@media(max-width:400px){.nav .pill:last-child .btn{padding-inline:14px;font-size:14px}.menu-btn{width:40px}.nav .brand{font-size:15.5px;gap:8px;padding-right:12px}.nav .brand img{width:34px;height:34px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BatchShoot AI","applicationCategory":"MultimediaApplication","operatingSystem":"iOS 17.0 or later","url":"https://batchshoot.com/","image":"https://batchshoot.com/assets/clip/mark-192.png","description":"AI video editor for iPhone. Cuts the pauses, restarts and filler from your takes, up to 30 videos at a time.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"19.99","highPrice":"719.99"},"publisher":{"@type":"Organization","name":"Universal AI LLC"}}</script>
 </head>
@@ -665,8 +683,12 @@ section{padding:clamp(48px,6vw,78px) 0}
    <span class="ind" aria-hidden="true"></span>
    <a href="#how">How it works</a><a href="#features">Features</a><a href="#plans">Plans</a><a href="#faq">Questions</a>
   </nav>
-  <div class="pill"><a class="help" href="support.html">Support</a><a class="btn btn-ink" href="start.html">Try for free</a></div>
+  <div class="pill"><a class="help" href="support.html">Support</a><a class="help" href="account.html">My plan</a><a class="btn btn-ink" href="start.html">Try for free</a><button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button></div>
  </div>
+ <nav class="menu" id="menu" aria-label="Menu">
+  <a href="#how" style="--i:0">How it works</a><a href="#features" style="--i:1">Features</a><a href="#plans" style="--i:2">Plans</a><a href="#faq" style="--i:3">Questions</a><a href="support.html" style="--i:4">Support</a><a href="account.html" style="--i:5">My plan</a>
+  <a class="btn btn-ink" href="start.html" style="--i:6">Try for free</a>
+ </nav>
 </header>
 
 <main id="main">
@@ -898,7 +920,7 @@ section{padding:clamp(48px,6vw,78px) 0}
  </div>
 </section>
 </main>
-<a class="mcta" href="start.html" aria-label="Try BatchShoot AI for free on the App Store"><img src="assets/clip/mark-96.png" alt="" width="36" height="36" loading="lazy" /><span><b>BatchShoot AI</b><small>3 days free to try</small></span><i>Try for free</i></a>
+<a class="mcta" href="start.html" aria-label="Try BatchShoot AI for free"><img src="assets/clip/mark-96.png" alt="" width="36" height="36" loading="lazy" /><span><b>BatchShoot AI</b><small>3 days free · $0 today</small></span><i>Try for free</i></a>
 
 <script>
 (function(){
@@ -975,7 +997,17 @@ section{padding:clamp(48px,6vw,78px) 0}
  bills.forEach(function(b){b.addEventListener('click',function(){bill(b.getAttribute('data-bill'))})});
  // Questions: the rest of the list.
  var all=d.querySelector('.seeall');if(all)all.addEventListener('click',function(){d.querySelector('.faq').classList.add('all')});
+ // Phone menu: opens under the header, closes on a choice, a tap outside or Escape.
+ var nav=d.querySelector('.nav'),mb=d.querySelector('.menu-btn'),menu=d.getElementById('menu');
+ if(mb&&menu){
+  var shut=function(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+  mb.addEventListener('click',function(e){e.stopPropagation();mb.setAttribute('aria-expanded',nav.classList.toggle('open'))});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))shut()});
+  d.addEventListener('click',function(e){if(nav.classList.contains('open')&&!e.target.closest('.menu'))shut()});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+ }
 })();
 </script>
+<script src="track.js" defer></script>
 </body>
 </html>
