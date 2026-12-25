@@ -1,533 +1,969 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <!--
-      BatchShoot landing page, rebuilt November 16 2026 around the app's own screens (the page before this one was
-      drawings and long text). Bright look by default, following the reader's dark setting.
-      Still self-contained: no executable scripts, no analytics, no third-party requests. Pictures and the two short clips are
-      served from this site (assets/app). Motion is CSS only and stops under prefers-reduced-motion.
-      Inter and Geist Mono are served from this site (assets/fonts, SIL OFL 1.1).
-      Every claim here comes from the App Store listing copy (mobile/appstore/metadata/en-US/description.txt) or is a
-      plain description of what a picture on this page shows. Change the listing first, then this page.
-      No reviews, ratings or user counts appear here because the app has none yet. Do not add any that are not real.
-      BETA LINK: the "Join the iPhone beta" buttons point at #beta, and the button inside #beta is the one real link.
-      Today it is an email to contact@universalaillc.com. When a public TestFlight link exists,
-      replace that one href with it (https://testflight.apple.com/join/XXXXXXXX) and update the lines marked BETA-COPY.
-      The app pictures are remade with batchshoot-design/scripts/dev/screens.mjs (SCREENS_BIG=1).
-    -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf8fc" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0a11" />
-    <meta name="referrer" content="no-referrer" />
-    <title>BatchShoot AI – Product Video Editor for iPhone</title>
-    <meta name="description" content="Cut and caption product videos on iPhone. Review automatic cuts, compare takes and export with your original voice. Join the BatchShoot AI beta." />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="BatchShoot AI" />
-    <meta property="og:title" content="BatchShoot AI – Product Video Editor for iPhone" />
-    <meta property="og:description" content="Cut and caption product videos on iPhone. Review automatic cuts, compare takes and export with your original voice." />
-    <meta property="og:url" content="https://batchshoot.com/" />
-    <meta property="og:image" content="https://batchshoot.com/assets/og-batchshoot-ai.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="BatchShoot AI app icon and the words Cut and caption product videos on iPhone." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@batchshoot" />
-    <meta name="twitter:title" content="BatchShoot AI – Product Video Editor for iPhone" />
-    <meta name="twitter:description" content="Cut and caption product videos on iPhone. Review automatic cuts, compare takes and export with your original voice." />
-    <meta name="twitter:image" content="https://batchshoot.com/assets/og-batchshoot-ai.png" />
-    <meta name="twitter:image:alt" content="BatchShoot AI app icon and the words Cut and caption product videos on iPhone." />
-    <link rel="canonical" href="https://batchshoot.com/" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "BatchShoot AI",
-        "url": "https://batchshoot.com/",
-        "logo": "https://batchshoot.com/assets/apple-touch-icon.png",
-        "sameAs": [
-          "https://www.instagram.com/batchshoot/",
-          "https://www.tiktok.com/@batchshoot",
-          "https://www.threads.com/@batchshoot",
-          "https://www.facebook.com/batchshoot",
-          "https://x.com/batchshoot",
-          "https://www.linkedin.com/company/batchshoot"
-        ]
-      }
-    </script>
-    <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%20width='32'%20height='32'%3E%3Cdefs%3E%3ClinearGradient%20id='bsg'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23fff'/%3E%3Cstop%20offset='1'%20stop-color='%23f4e8f1'/%3E%3C/linearGradient%3E%3CradialGradient%20id='bsa'%20cx='0'%20cy='0'%20r='.8'%3E%3Cstop%20offset='0'%20stop-color='%23ff7a5c'%20stop-opacity='.2'/%3E%3Cstop%20offset='1'%20stop-color='%23ff7a5c'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient%20id='bsb'%20cx='1'%20cy='1'%20r='.8'%3E%3Cstop%20offset='0'%20stop-color='%237a4dff'%20stop-opacity='.22'/%3E%3Cstop%20offset='1'%20stop-color='%237a4dff'%20stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient%20id='bsm'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23ff8a66'/%3E%3Cstop%20offset='1'%20stop-color='%23ee2f55'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='bst'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%232b2031'/%3E%3Cstop%20offset='1'%20stop-color='%2315171b'/%3E%3C/linearGradient%3E%3Cfilter%20id='bss'%20x='-40%25'%20y='-40%25'%20width='180%25'%20height='180%25'%3E%3CfeDropShadow%20dx='0'%20dy='2.9'%20stdDeviation='3.1'%20flood-color='%235a2a7a'%20flood-opacity='.3'/%3E%3C/filter%3E%3Cfilter%20id='bsu'%20x='-40%25'%20y='-40%25'%20width='180%25'%20height='180%25'%3E%3CfeDropShadow%20dx='0'%20dy='4.5'%20stdDeviation='5.1'%20flood-color='%235a2a7a'%20flood-opacity='.38'/%3E%3C/filter%3E%3CclipPath%20id='bsc'%3E%3Crect%20width='120'%20height='120'%20rx='27'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg%20clip-path='url%28%23bsc%29'%3E%3Crect%20width='120'%20height='120'%20fill='url%28%23bsg%29'/%3E%3Crect%20width='120'%20height='120'%20fill='url%28%23bsa%29'/%3E%3Crect%20width='120'%20height='120'%20fill='url%28%23bsb%29'/%3E%3Cg%20transform='rotate%28-19%2059.44%2067.28%29'%20filter='url%28%23bss%29'%3E%3Crect%20x='30.32'%20y='22.48'%20width='51.52'%20height='80.64'%20rx='11.2'%20fill='%237a4dff'/%3E%3C/g%3E%3Cg%20transform='rotate%28-7%2059.44%2063.92%29'%20filter='url%28%23bss%29'%3E%3Crect%20x='32.56'%20y='19.12'%20width='51.52'%20height='80.64'%20rx='11.2'%20fill='url%28%23bsm%29'/%3E%3C/g%3E%3Cg%20transform='rotate%286%2061.68%2058.32%29'%3E%3Crect%20x='37.04'%20y='15.76'%20width='53.76'%20height='82.88'%20rx='12.32'%20fill='url%28%23bst%29'%20filter='url%28%23bsu%29'/%3E%3Cpath%20d='M56.75%2044.43%20L56.75%2069.97%20L78.03%2057.2%20Z'%20fill='%23fff'%20stroke='%23fff'%20stroke-width='4.93'%20stroke-linejoin='round'/%3E%3C/g%3E%3C/g%3E%3Crect%20x='1'%20y='1'%20width='118'%20height='118'%20rx='26'%20fill='none'%20stroke='%237a4dff'%20stroke-opacity='.2'%20stroke-width='2'/%3E%3C/svg%3E"
-    />
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-    <style>
-      @font-face{font-family:Inter;src:url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
-      @font-face{font-family:"Geist Mono";src:url("assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
-      :root{
-        --paper:#fbf8fc;--paper-2:#fff;--ink:#1c1622;--ink-2:#5b4d63;--ink-3:#8b7d93;--line:rgba(62,40,96,.1);
-        --coral:#ff8a66;--red:#ee2f55;--violet:#7a4dff;
-        --grad:linear-gradient(100deg,#ff7a52 0%,#ee2f55 46%,#7a4dff 100%);
-        --glass:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.68));
-        --edge:linear-gradient(140deg,rgba(255,138,102,.55) 0%,#fff 30%,rgba(255,255,255,.9) 62%,rgba(122,77,255,.5) 100%);
-        --arc:radial-gradient(120% 64px at 50% -20px,#fff 0%,rgba(255,255,255,0) 100%);
-        --card-shadow:inset 0 1.5px 0 #fff,inset 0 -14px 18px -16px rgba(122,77,255,.3),0 34px 60px -40px rgba(90,42,122,.55),0 3px 10px -5px rgba(90,42,122,.14);
-        --ink-card:radial-gradient(130% 120% at 50% -58%,rgba(255,255,255,.44) 0%,rgba(255,255,255,.13) 46%,rgba(255,255,255,0) 61%),linear-gradient(180deg,#34273f 0%,#19141e 100%);
-        --ink-glow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -12px 16px -12px rgba(138,92,255,.7),0 18px 30px -14px rgba(122,77,255,.62),0 10px 18px -10px rgba(238,47,85,.5);
-        --go-text:#fff;--nav:rgba(255,255,255,.72);--nav-line:rgba(62,40,96,.1);
-      }
-      @media (prefers-color-scheme:dark){:root{
-        --paper:#0d0a11;--paper-2:#17121d;--ink:#f6f1f8;--ink-2:#c3b8c9;--ink-3:#8f8398;--line:rgba(255,255,255,.1);
-        --grad:linear-gradient(100deg,#ffb199 0%,#ff5f7e 46%,#a78bff 100%);
-        --glass:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
-        --edge:linear-gradient(140deg,rgba(255,138,102,.5) 0%,rgba(255,255,255,.2) 30%,rgba(255,255,255,.07) 62%,rgba(122,77,255,.55) 100%);
-        --arc:radial-gradient(120% 64px at 50% -20px,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 100%);
-        --card-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -14px 18px -16px rgba(122,77,255,.5),0 30px 56px -34px #000;
-        --ink-card:radial-gradient(130% 120% at 50% -62%,#fff 0%,rgba(255,255,255,0) 64%),linear-gradient(180deg,#f7f2fb 0%,#ddd0ea 100%);
-        --ink-glow:inset 0 1.5px 0 #fff,inset 0 -12px 16px -12px rgba(138,92,255,.45),0 16px 30px -14px rgba(122,77,255,.75),0 9px 18px -10px rgba(238,47,85,.6);
-        --go-text:#1c1622;--nav:rgba(22,17,28,.72);--nav-line:rgba(255,255,255,.12);
-      }}
-      *{box-sizing:border-box}
-      html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
-      body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-      body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-        radial-gradient(rgba(62,40,96,.05) 1px,transparent 1.3px) 0 0/22px 22px,
-        radial-gradient(70% 44% at -8% -6%,rgba(255,138,102,.34),transparent 62%),
-        radial-gradient(76% 50% at 108% 104%,rgba(122,77,255,.3),transparent 62%)}
-      @media (prefers-color-scheme:dark){body::before{background:radial-gradient(60% 40% at -6% -6%,rgba(255,138,102,.2),transparent 64%),radial-gradient(64% 46% at 106% 104%,rgba(122,77,255,.24),transparent 64%)}}
-      a{color:inherit}
-      img,video{max-width:100%}
-      .wrap{width:min(1160px,100% - 44px);margin-inline:auto}
-      .skip{position:absolute;left:-999px;top:8px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--paper)}
-      .skip:focus{left:12px}
-      :focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:8px}
-      .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;font-weight:560;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
-      .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(238,47,85,.16)}
-      .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--red)}
-      h1,h2,h3{margin:0;letter-spacing:-.045em;line-height:1.02;font-weight:740;text-wrap:balance}
-      h2{font-size:clamp(34px,5.6vw,64px)}
-      h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.1}
-      p{margin:0}
-      .lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:56ch}
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- The one script on this page is the inline block at the end of <body>. Its hash is pinned here: after ANY change
+     to that block run  python3 ../tools/pin-script-hash.py index.html  or the browser will refuse to run it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-ZlxWgq/t8qb4DC11/1iXcF9Tf3I+bEfxIh5EVwLApDs='; img-src 'self' data:; media-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+<title>BatchShoot AI – Product Video Editor for iPhone</title>
+<meta name="description" content="Film it once. Clip cuts the pauses and retakes and hands back a video ready to post. Up to 30 at a time, on your iPhone." />
+<meta name="theme-color" content="#fb6f58" />
+<!-- Safari shows its own "Open in the App Store" bar once the app is on sale; until then it shows nothing. -->
+<meta name="apple-itunes-app" content="app-id=6823840814" />
+<link rel="canonical" href="https://batchshoot.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="BatchShoot AI – Product Video Editor for iPhone" />
+<meta property="og:description" content="Film it once. Clip cuts the pauses and retakes and hands back a video ready to post. Up to 30 at a time, on your iPhone." />
+<meta property="og:url" content="https://batchshoot.com/" />
+<meta property="og:image" content="https://batchshoot.com/assets/og-batchshoot-ai.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Clip, the BatchShoot AI mascot, leaning on an iPhone that shows the app" />
+<meta property="og:site_name" content="BatchShoot AI" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@batchshoot" />
+<link rel="preload" as="image" type="image/webp" href="assets/clip/hero-1600.webp" imagesrcset="assets/clip/hero-900.webp 900w, assets/clip/hero-1600.webp 1600w" imagesizes="(max-width:720px) 100vw, 720px" />
+<link rel="icon" type="image/png" sizes="48x48" href="assets/clip/mark-48.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="assets/clip/mark-96.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/clip/mark-192.png" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--sky:radial-gradient(70% 46% at 12% 6%,rgba(255,255,255,.34),transparent 62%),radial-gradient(60% 40% at 92% 44%,rgba(255,255,255,.14),transparent 70%),linear-gradient(165deg,#ff7a52 0%,#f2405c 32%,#b63fd0 66%,#7a4dff 96%);--edge:linear-gradient(140deg,#fff,rgba(190,165,255,.9) 55%,rgba(255,170,140,.75));--glass:linear-gradient(180deg,#fff 0%,#fff 52%,#fdf6fb 100%);--lift:0 24px 40px -26px rgba(120,36,140,.42),0 3px 8px -5px rgba(120,36,140,.16),inset 0 1px 0 #fff,inset 0 -12px 18px -16px rgba(122,77,255,.16);--ground:#faf4fb;--ink:#1c1522;--ink2:#4b4154;--mute:#7d7386;--paper:#fbf8fc;--card:#fff;--line:rgba(60,30,90,.1);--coral:#ff7a5c;--rose:#ee2f55;--violet:#7a4dff;--violet-soft:#efe9ff;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:780;letter-spacing:-.042em;line-height:1.04}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+/* Headline ink has a little depth; the accent words are glossy violet with a light that passes across them. */
+h2{padding-bottom:.14em;margin-bottom:-.14em;background:linear-gradient(180deg,#43354f 0,#1c1522 52%,#120d17 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.gloss{font-style:normal;padding-bottom:.1em;margin-bottom:-.1em;color:#d02f86;background-image:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.92) 50%,rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 46%,rgba(60,0,70,.12) 100%),linear-gradient(100deg,#ff6a45 0,#ee2f55 36%,#b63fd0 70%,#7a4dff 100%);background-size:260% 100%,100% 100%,100% 100%;background-position:130% 0,0 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:gloss 6s var(--ease) 1.6s infinite}
+/* On the sky the type is white and lacquered: lit from above, with the same light passing over it. */
+.on-sky h1 span i,.on-sky h2,.on-sky h2 .gloss{color:#fff;background-image:linear-gradient(105deg,rgba(255,255,255,0) 42%,#fff 50%,rgba(255,255,255,0) 58%),linear-gradient(180deg,#fff 0,#fff 44%,#ffe3ec 74%,#ffd0e6 100%);background-size:260% 100%,100% 100%;background-position:130% 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 .035em .02em rgba(120,10,60,.28))}
+.on-sky .wrap>h2{filter:drop-shadow(0 .035em .02em rgba(120,10,60,.28)) drop-shadow(0 .12em .28em rgba(120,10,70,.3))}
+.on-sky h2 .gloss{filter:none}
+@keyframes gloss{0%,55%{background-position:130% 0,0 0,0 0}100%{background-position:-130% 0,0 0,0 0}}
+h2{font-size:clamp(32px,4.6vw,56px)}
+.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;padding:10px 16px;border-radius:999px;background:var(--ink);color:#fff}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:12px}
+.eyebrow{display:block;margin-bottom:14px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+.lede{margin-top:16px;font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:34em}
+.center{text-align:center}.center .lede{margin-inline:auto}
+section{position:relative;padding:clamp(52px,7.5vw,96px) 0}
 
-      /* Buttons: the dark card with a lens of light, and a pearl one */
-      .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:0;background:var(--ink-card);color:var(--go-text);font:inherit;font-size:17px;font-weight:660;letter-spacing:-.01em;text-decoration:none;box-shadow:var(--ink-glow);overflow:hidden;transition:transform .18s cubic-bezier(.34,1.56,.64,1)}
-      .btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:translateX(-170%) skewX(-18deg);animation:sheen 5.5s cubic-bezier(.4,0,.2,1) infinite}
-      .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
-      .btn.small{min-height:44px;padding:0 18px;font-size:15px}
-      .btn.pearl{background:radial-gradient(120% 30px at 50% -11px,#fff 0%,rgba(255,255,255,0) 100%),var(--glass);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -9px 12px -10px rgba(122,77,255,.3),0 8px 16px -10px rgba(90,42,122,.34),0 0 0 1px var(--line)}
-      .btn.pearl::after{content:none}
-      @keyframes sheen{0%,58%{transform:translateX(-170%) skewX(-18deg)}100%{transform:translateX(420%) skewX(-18deg)}}
+/* Things that settle into place as they come into view. Without the script they are simply there. */
+.js [data-rise]{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.js [data-rise].in{opacity:1;transform:none}
 
-      /* Glass card */
-      .card{position:relative;border:1px solid transparent;border-radius:28px;background:var(--arc) padding-box,var(--glass) padding-box,var(--edge) border-box;box-shadow:var(--card-shadow)}
+/* Buttons: one glossy pill, in ink on light ground and in white on colour. */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border:0;border-radius:999px;font-weight:680;font-size:17px;letter-spacing:-.015em;overflow:hidden;isolation:isolate;transition:transform .25s var(--spring),box-shadow .25s var(--ease)}
+.btn::before{content:"";position:absolute;inset:1px 1px 52% 1px;z-index:-1;border-radius:999px 999px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.04))}
+.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;z-index:-1;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen 4.2s var(--ease) infinite}
+.btn svg{width:19px;height:19px;transition:transform .25s var(--spring)}
+.btn:hover{transform:translateY(-2px) scale(1.02)}.btn:hover svg{transform:translateX(4px)}.btn:active{transform:scale(.97)}
+.btn-ink{background:linear-gradient(120deg,#f4583f,#e42a50 52%,#b8309c);color:#fff;text-shadow:0 1px 1px rgba(110,10,50,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,0,60,.2),0 1px 2px rgba(120,10,60,.25),0 16px 28px -12px rgba(238,47,85,.75)}
+.btn-white{background:linear-gradient(180deg,#fff 0,#fff 54%,#fbeef5 100%);color:var(--ink);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(120,20,90,.1),0 1px 2px rgba(100,10,60,.2),0 22px 38px -14px rgba(100,10,70,.6)}
+.btn-white::before{content:none}.btn-white::after{background:linear-gradient(90deg,transparent,rgba(182,63,208,.22),transparent)}
+.btn-ghost{min-height:56px;padding:0 24px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.16));color:#fff;text-shadow:0 1px 2px rgba(120,10,60,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.7),0 14px 26px -18px rgba(100,10,70,.7);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+.btn-ghost::before{content:none}
+.btn-ghost::after{content:none}
+@keyframes sheen{0%,62%{left:-60%}100%{left:130%}}
 
-      /* Nav: a capsule of glass that stays at the top */
-      .site-header{position:sticky;top:0;z-index:50;padding:12px 0 0}
-      .site-nav{display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 8px 8px 16px;border-radius:999px;border:1px solid var(--nav-line);background:var(--nav);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 18px 36px -22px rgba(90,42,122,.5)}
-      .brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;font-size:19px;font-weight:720;letter-spacing:-.035em;text-decoration:none}
-      .brand svg{display:block;border-radius:8px}
-      .site-nav .link{padding:10px 14px;border-radius:999px;font-size:15px;font-weight:560;color:var(--ink-2);text-decoration:none}
-      .site-nav .link:hover{color:var(--ink);background:rgba(122,77,255,.08)}
-      @media (max-width:930px){.site-nav .link{display:none}}
+/* Top bar: three glass pills that float over the page. */
+.nav{position:fixed;inset:14px 0 auto 0;z-index:50;pointer-events:none}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(1160px,calc(100% - 28px));margin-inline:auto}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:4px;min-height:54px;padding:5px;border-radius:999px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(60,30,90,.06),0 1px 2px rgba(28,21,34,.05),0 16px 32px -20px rgba(70,40,120,.4)}
+.brand{gap:10px;padding:5px 18px 5px 7px;font-weight:760;letter-spacing:-.035em;font-size:18px}
+.brand img{width:40px;height:40px;border-radius:9.5px;box-shadow:0 0 0 1px rgba(122,77,255,.2),0 7px 14px -7px rgba(122,77,255,.7);transition:transform .4s var(--spring)}
+.brand:hover img{transform:rotate(-8deg) scale(1.08)}
+.wm{white-space:nowrap}.wm i{font-style:normal;background:linear-gradient(120deg,#ff7a52,#ee2f55 55%,#7a4dff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.links{position:relative}
+.links a{position:relative;z-index:1;padding:11px 18px;border-radius:999px;font-size:15px;font-weight:560;color:var(--ink2);transition:color .2s}
+.links a:hover,.links a.on{color:var(--ink)}
+.links .ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--violet-soft);opacity:0;transition:transform .45s var(--ease),width .45s var(--ease),opacity .3s}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.nav .help{padding:11px 16px;font-size:15px;font-weight:620;color:var(--ink2)}
+@media(max-width:860px){.links,.nav .help{display:none}.brand{font-size:16.5px}}
 
-      /* Hero */
-      .hero{padding:clamp(34px,6vw,76px) 0 clamp(30px,5vw,60px)}
-      .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-      .hero h1{font-size:clamp(60px,10.2vw,132px);letter-spacing:-.06em;line-height:.92}
-      .hero h1 span{display:block}
-      .hero .lead{margin-top:24px;font-size:clamp(18px,1.9vw,23px)}
-      .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-      .note{margin-top:16px;font-size:14px;color:var(--ink-3)}
-      .chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
-      .chips li{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:580;background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px var(--line),0 8px 14px -12px rgba(90,42,122,.5)}
-      .chips li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--grad)}
+/* Hero: the app's own Home colours, on a rounded card. */
+.hero{margin:0;padding:clamp(118px,13vw,160px) 0 0;overflow:hidden;color:#fff;text-align:center}
+/* The app Home screen's own sky (app/edit/creator-home.css): gloss at the top left, a soft light at the right, then
+   coral, red, orchid, violet, dissolving into the page. The last layer deepens it a little behind the words. */
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(66% 29% at 50% 33%,rgba(200,0,72,.72) 0,rgba(200,0,72,.56) 48%,transparent 100%),var(--sky);background-size:100% 100%,100% 100%,100% 100%,100% 118%;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 99%);mask-image:linear-gradient(180deg,#000 62%,transparent 99%)}
+.hero::after{content:"";position:absolute;width:70vw;height:46vw;left:-10vw;top:10vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,110,.18),transparent);animation:drift 15s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate3d(6vw,5vw,0) scale(1.15)}}
+.hero .wrap{position:relative;z-index:2}
+.chip-live{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;padding:8px 16px 8px 13px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.16));color:#fff;text-shadow:0 1px 2px rgba(120,10,60,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),inset 0 1px 0 rgba(255,255,255,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:14px;font-weight:660}
+.chip-live b{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:ping 1.8s ease-out infinite}
+@keyframes ping{to{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+h1{font-size:clamp(36px,7.4vw,94px)}
+h1 i,.end h2 i{font-style:normal}
+h1 span{display:block;overflow:hidden;padding:0 .06em .16em;margin-bottom:-.08em}
+h1 span i{display:inline-block;font-style:normal;padding-bottom:.1em;margin-bottom:-.1em}
+.js h1 span i{transform:translateY(105%);animation:up 1s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.12s)}
+.js h1 span i.gloss{animation:up 1s var(--ease) calc(.15s + var(--i)*.12s) forwards,gloss 6s var(--ease) 1.8s infinite}
+@keyframes up{to{transform:none}}
+.hero .lede{margin:22px auto 0;color:#fff;font-weight:520;max-width:29em;text-shadow:0 1px 10px rgba(120,10,60,.4)}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.fine{margin-top:18px;font-size:14px;font-weight:540;color:#fff;text-shadow:0 1px 8px rgba(110,10,70,.5)}
+/* On a computer the app cannot be installed, so the store link is also offered as a code to scan with an iPhone. */
+.qr{display:none}
+@media(min-width:900px) and (hover:hover){
+ .qr{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:6px 18px 6px 7px;border-radius:999px;background:#fff;color:var(--ink);font-size:14.5px;font-weight:650;letter-spacing:-.01em;box-shadow:inset 0 0 0 1px var(--line),0 1px 2px rgba(28,21,34,.04),0 12px 24px -16px rgba(70,40,120,.4);cursor:default}
+ .qr>svg{width:42px;height:42px;border-radius:50%;padding:7px;background:var(--violet-soft)}
+ .qr .pop{position:absolute;left:50%;bottom:calc(100% + 14px);z-index:5;width:212px;padding:16px 16px 13px;border-radius:26px;background:#fff;text-align:center;font-size:13.5px;font-weight:620;color:var(--ink2);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(60,30,90,.08),0 30px 50px -24px rgba(70,40,120,.55);opacity:0;transform:translate(-50%,10px) scale(.94);transform-origin:50% 100%;pointer-events:none;transition:opacity .25s var(--ease),transform .35s var(--spring)}
+ .qr .pop svg{width:100%;height:auto;margin-bottom:9px;border-radius:12px}
+ .qr:hover .pop,.qr:focus-visible .pop{opacity:1;transform:translate(-50%,0) scale(1)}
+ .scan{display:inline-flex;align-items:center;gap:16px;margin-top:26px;padding:12px 22px 12px 12px;border-radius:26px;background:rgba(255,255,255,.86);text-align:left;font-size:15px;font-weight:620;color:var(--ink2);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(60,30,90,.07),0 24px 40px -28px rgba(70,40,120,.5)}
+ .scan svg{width:124px;height:124px;border-radius:14px}
+ .scan b{display:block;font-size:17px;font-weight:760;letter-spacing:-.02em;color:var(--ink)}
+}
+.scan{display:none}
+@media(min-width:900px) and (hover:hover){.scan{display:inline-flex}}
+.js .hero .chip-live,.js .hero .lede,.js .hero .cta-row,.js .hero .fine{opacity:0;animation:fade .9s var(--ease) forwards}
+.js .hero .lede{animation-delay:.5s}.js .hero .cta-row{animation-delay:.62s}.js .hero .fine{animation-delay:.74s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-      /* A phone, drawn in CSS, around a real screen of the app */
-      .phone{position:relative;margin:0;padding:8px;border-radius:44px;background:linear-gradient(160deg,#3d2f48,#17131c 42%,#0c0a10);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28),0 50px 80px -40px rgba(122,77,255,.75),0 30px 50px -30px rgba(238,47,85,.45),0 14px 30px -18px rgba(20,10,30,.6)}
-      .phone img{display:block;width:100%;height:auto;aspect-ratio:645/1398;border-radius:37px;background:#fbf8fc}
-      .phone::after{content:"";position:absolute;inset:8px;border-radius:37px;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 26%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-      .stage{position:relative;display:grid;place-items:center;min-height:clamp(460px,58vw,700px)}
-      .stage .phone{position:absolute;width:clamp(170px,22vw,264px)}
-      .stage .p-main{position:relative;z-index:3;width:clamp(208px,27vw,318px);animation:float 9s ease-in-out infinite}
-      .stage .p-left{z-index:1;transform:translate(-72%,6%) rotate(-8deg);animation:float-l 11s ease-in-out infinite}
-      .stage .p-right{z-index:2;transform:translate(72%,10%) rotate(8deg);animation:float-r 10s ease-in-out infinite}
-      .tag{position:absolute;z-index:4;display:grid;gap:1px;padding:11px 15px;border-radius:18px;font-size:12px;font-weight:600;color:var(--ink-2);background:var(--arc),var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.9),0 0 0 1px var(--line),0 22px 34px -20px rgba(90,42,122,.6)}
-      .tag b{font-family:"Geist Mono",ui-monospace,monospace;font-size:19px;font-weight:640;letter-spacing:-.02em;color:var(--ink)}
-      .tag.t1{left:0;top:16%}.tag.t2{right:0;bottom:15%}
-      @media (prefers-color-scheme:dark){.tag{background:radial-gradient(120% 44px at 50% -14px,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 100%),rgba(26,20,32,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 0 0 1px rgba(255,255,255,.12),0 22px 34px -20px #000}}
-      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-      @keyframes float-l{0%,100%{transform:translate(-72%,6%) rotate(-8deg)}50%{transform:translate(-72%,4%) rotate(-7deg)}}
-      @keyframes float-r{0%,100%{transform:translate(72%,10%) rotate(8deg)}50%{transform:translate(72%,12%) rotate(7deg)}}
-      @media (max-width:900px){.hero-grid{grid-template-columns:1fr}.stage{min-height:clamp(430px,118vw,640px);margin-top:10px}.stage .phone{width:40vw}.stage .p-main{width:50vw}.tag.t1{left:2%;top:8%}.tag.t2{right:2%;bottom:8%}}
+/* The stage under the headline: the phone, Clip, and the things the app does, floating round them. */
+.stage{position:relative;height:calc(clamp(330px,56vw,720px)*1.02);margin-top:clamp(36px,5vw,60px);perspective:1400px}
+.js .stage{opacity:0;animation:stage-in 1.2s var(--ease) .7s forwards}
+@keyframes stage-in{from{opacity:0;transform:translateY(60px) scale(.94)}to{opacity:1;transform:none}}
+.rays,.gauge{position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none}
+.rays{width:clamp(640px,104vw,1280px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.15) 0 7deg,transparent 7deg 24deg);-webkit-mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 50%,transparent 94%);mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 50%,transparent 94%);animation:turn 90s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+.gauge{width:clamp(380px,66vw,860px);aspect-ratio:1;overflow:visible}
+.gauge path{fill:none;stroke-linecap:round}
+.gauge .dots{stroke:rgba(255,255,255,.7);stroke-width:.75;stroke-dasharray:0 4.2}
+.gauge .track{stroke:rgba(255,255,255,.24);stroke-width:1.7}
+.gauge .run{stroke:#fff;stroke-width:1.7;stroke-dasharray:100;stroke-dashoffset:100;animation:arc 2.6s var(--ease) 1s forwards;filter:drop-shadow(0 0 1.4px rgba(255,255,255,.8))}
+/* The picture is a render of Clip leaning on a phone, with the phone's screen cut out; the live copy of the app's
+   Home screen sits under that opening (its place and corners are measured from the picture). */
+.art{position:absolute;left:50%;top:0;width:clamp(330px,56vw,720px);aspect-ratio:1792/1600;margin-left:calc(clamp(330px,56vw,720px)/-2 + 1.2vw)}
+.art-in{position:absolute;inset:0;transform:rotateX(calc(var(--py,0)*-4deg)) rotateY(calc(var(--px,0)*6deg)) translate3d(calc(var(--px,0)*-10px),0,0);transition:transform .3s ease-out;transform-style:preserve-3d;animation:hover-art 6s ease-in-out infinite}
+@keyframes hover-art{50%{translate:0 -10px}}
+.screen{position:absolute;left:4.95%;top:6.7%;width:36.86%;height:82.3%;z-index:1;border-radius:15.6% / 7.8%;overflow:hidden;container-type:inline-size;background:#fbf4fc;color:var(--ink);text-align:left}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.2) 0,rgba(255,255,255,0) 24%,rgba(255,255,255,0) 78%,rgba(255,255,255,.07) 100%)}
+.art-img{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 34px 34px rgba(90,20,110,.34))}
+.s-band{position:absolute;inset:0 0 30% 0;background:var(--sky);background-size:100% 100%,100% 100%,100% 128%;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,transparent 100%)}
+.s-rays{position:absolute;left:8%;right:8%;top:15%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.15) 0 7deg,transparent 7deg 24deg);-webkit-mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 55%,transparent 100%);animation:turn 60s linear infinite}
+.s-island{position:absolute;left:50%;top:2.6%;width:31%;height:3.9%;margin-left:-15.5%;border-radius:99px;background:#0c0810}
+.s-time{position:absolute;left:10%;top:3.2%;font-size:4.4cqw;font-weight:700;color:#fff}
+.s-hi{position:absolute;left:7%;top:10.6%;font-size:7cqw;font-weight:800;letter-spacing:-.04em;color:#fff}
+.s-rank{position:absolute;right:6%;top:10.2%;display:flex;align-items:center;gap:1.6cqw;padding:1.8cqw 3.4cqw;border-radius:99px;background:rgba(255,255,255,.26);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);font-size:3.9cqw;font-weight:750;color:#fff}
+.s-rank svg{width:5.4cqw;height:5.4cqw}
+.s-arc{position:absolute;left:17%;right:17%;top:16.5%;aspect-ratio:1}
+.s-arc svg{width:100%;height:100%;overflow:visible}
+.s-arc .sdots{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.300;stroke-linecap:round;stroke-dasharray:0 8}
+.s-arc .knob{fill:#fff;stroke:rgba(255,255,255,.45);stroke-width:3;opacity:0;animation:fade .5s ease 2.9s forwards;filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}
+.s-arc .track{fill:none;stroke:rgba(255,255,255,.34);stroke-width:5;stroke-linecap:round}
+.s-arc .fill{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-dasharray:236;stroke-dashoffset:236;animation:arc 2.2s var(--ease) 1.5s forwards;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}
+@keyframes arc{to{stroke-dashoffset:0}}
+.s-clip{position:absolute;inset:11% 8% 7% 8%}
+.s-clip .poses,.end-clip .poses{width:100%;height:100%}
+.s-bubble{position:absolute;right:3%;top:17.2%;z-index:2;padding:2.2cqw 3.6cqw;border:1px solid transparent;border-radius:5cqw 5cqw 5cqw 1.6cqw;background:linear-gradient(165deg,#fff 0,#fff 55%,#f7f1ff 100%) padding-box,var(--edge) border-box;box-shadow:0 2cqw 5cqw -2cqw rgba(60,10,60,.5);font-size:3.6cqw;font-weight:720;line-height:1.2;color:var(--ink);transform-origin:20% 100%;animation:pop 6s var(--spring) infinite}
+@keyframes pop{0%,4%{transform:scale(0);opacity:0}9%,92%{transform:scale(1);opacity:1}100%{transform:scale(.6);opacity:0}}
+.s-big{position:absolute;left:0;right:0;top:47.4%;text-align:center;font-size:12.6cqw;font-weight:850;letter-spacing:-.05em;line-height:1;color:#fff;text-shadow:0 1cqw 4cqw rgba(140,20,90,.35)}
+.s-sub{position:absolute;left:0;right:0;top:54.3%;text-align:center;font-size:3.8cqw;font-weight:600;color:rgba(255,255,255,.92)}
+.s-cards{position:absolute;left:4.5%;right:4.5%;top:59.4%;display:grid;grid-template-columns:1fr 1fr;gap:2.8cqw}
+.s-card{position:relative;padding:3.2cqw 3.4cqw 3.4cqw;border:1px solid transparent;border-radius:6.4cqw;background:radial-gradient(95% 75% at 100% 100%,rgba(122,77,255,.12),transparent 70%) padding-box,linear-gradient(180deg,#fff,#fdfbff) padding-box,var(--edge) border-box;box-shadow:0 4cqw 8cqw -4cqw rgba(120,36,140,.5),inset 0 1px 0 #fff}
+.s-card em{display:grid;place-items:center;width:10.4cqw;height:10.4cqw;margin-bottom:2.4cqw;border-radius:3.2cqw;background:linear-gradient(140deg,#ffeae2,#ffe0ea)}
+.s-card em img{width:9cqw}.s-card em.tool-like{background:none}.s-card em.tool-like svg{width:10.4cqw;height:10.4cqw}
+.s-card u{position:absolute;right:3.2cqw;top:4.2cqw;display:grid;place-items:center;width:8cqw;height:8cqw;border-radius:50%;text-decoration:none}
+.s-card u svg{width:4.6cqw;height:4.6cqw}
+.s-card u.v{background:linear-gradient(135deg,#b7a2ff,#9a7efb 55%,#8765f4);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1.6cqw 2.6cqw -1.6cqw rgba(122,92,240,.8)}
+.s-card u.c{background:#ffe4da;color:#e4502f}
+.s-card b{display:block;font-size:4.5cqw;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+.s-card span{display:block;margin-top:.6cqw;font-size:3.15cqw;line-height:1.28;color:var(--mute)}
+.s-streak{position:absolute;left:4.5%;right:4.5%;top:78.1%;display:flex;align-items:center;gap:2.2cqw;padding:2cqw 2.8cqw 2cqw 2cqw;border:1px solid transparent;border-radius:6.4cqw;background:linear-gradient(90deg,#fff 0,#fffaf4 50%,#f8f1ff 100%) padding-box,var(--edge) border-box;box-shadow:0 4cqw 8cqw -4cqw rgba(120,36,140,.42)}
+.s-flame{flex:none;display:grid;place-items:center;width:11.4cqw;height:11.4cqw;border-radius:3.6cqw;background:radial-gradient(120% 120% at 30% 15%,#fff,#efe5ff 72%);box-shadow:inset 0 1px 0 #fff,0 1.6cqw 3cqw -1.800cqw rgba(122,77,255,.5)}
+.s-flame svg{width:8.6cqw;height:8.6cqw;transform-origin:50% 90%;animation:flame 1.5s ease-in-out infinite alternate}
+@keyframes flame{to{transform:scale(1.07,1.1) rotate(-3deg)}}
+.s-streak b{display:block;font-size:4.1cqw;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+.s-streak span{display:block;font-size:3cqw;color:var(--mute);white-space:nowrap}
+.s-days{display:flex;gap:.9cqw;margin-left:auto}
+.s-days i{display:grid;justify-items:center;gap:.5cqw;font-style:normal;font-size:2.4cqw;font-weight:700;color:var(--mute)}
+.s-days u{display:grid;place-items:center;width:4.700cqw;height:4.700cqw;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 .4cqw #dfd5ea;text-decoration:none;color:#fff}
+.s-days svg{width:3cqw;height:3cqw}
+.s-days .on u{background:linear-gradient(160deg,#9a6bff,#7a3df0);box-shadow:none;animation:day .5s var(--spring) backwards;animation-delay:calc(2.4s + var(--i)*.18s)}
+.s-days .now u{box-shadow:inset 0 0 0 .6cqw #7a4dff}.s-days .now{color:#7a4dff}
+@keyframes day{from{transform:scale(0)}}
+.s-tabs{position:absolute;left:4%;right:4%;bottom:1.9%;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:1.500cqw 1.5cqw 1.8cqw;border:1px solid transparent;border-radius:7.4cqw;background:linear-gradient(180deg,#fff,#fdfaff) padding-box,linear-gradient(120deg,rgba(255,138,102,.6),rgba(255,255,255,.9) 34%,rgba(164,139,255,.8)) border-box;box-shadow:0 4cqw 9cqw -4cqw rgba(90,30,130,.5)}
+.s-tabs i{display:grid;justify-items:center;gap:.7cqw;font-style:normal;font-size:2.7cqw;font-weight:620;color:#6f6478}
+.s-tabs u{display:grid;place-items:center;width:10.4cqw;height:7.4cqw;border-radius:99px;text-decoration:none}
+.s-tabs svg{width:5.200cqw;height:5.200cqw}
+.s-tabs .on{color:var(--ink);font-weight:760}.s-tabs .on u{background:linear-gradient(180deg,#3a2c46,#1b1421);color:#fff}
+.s-tabs .cam u{width:13.6cqw;height:13.6cqw;margin-top:-6.200cqw;background:linear-gradient(120deg,#ff7a5c,#ee2f55 62%,#d1359b);color:#fff;box-shadow:0 0 0 .9cqw #fff,0 2.4cqw 4.4cqw -1cqw rgba(238,47,85,.8),inset 0 .5cqw 0 rgba(255,255,255,.35)}
+.s-tabs .cam svg{width:6.4cqw;height:6.4cqw}
+.poses{position:relative}
+.poses img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.86) rotate(-6deg);transition:opacity .35s ease,transform .6s var(--spring);filter:drop-shadow(0 22px 20px rgba(60,30,110,.28))}
+.poses img.on{opacity:1;transform:none}
+.poses img.flip{transform:scaleX(-1) scale(.86) rotate(-6deg)}.poses img.flip.on{transform:scaleX(-1)}
+.float{animation:bob 4.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(1.5deg)}}
+.tag{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:10px 17px 10px 11px;border-radius:999px;color:var(--ink);font-size:14.5px;font-weight:680;letter-spacing:-.015em;border:1px solid transparent;background:linear-gradient(165deg,#fff 0,#fff 55%,#f7f1ff 100%) padding-box,var(--edge) border-box;box-shadow:inset 0 1px 0 #fff,0 18px 30px -16px rgba(100,20,90,.5);animation:bob 5s ease-in-out infinite;animation-delay:calc(var(--i)*-1.3s)}
+.tag em{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:linear-gradient(140deg,#ffe6dc,#ffd3dd);color:#e4304f;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 12px -8px rgba(238,47,85,.6)}
+.tag:nth-of-type(even) em{background:linear-gradient(140deg,#ece4ff,#ddd0ff);color:#6a3df2}
+.tag em svg{width:15px;height:15px}
+.tag.t1{left:-15%;top:11%}.tag.t2{left:-24%;top:38%}.tag.t3{left:-24%;top:70%}.tag.t4{right:-2%;top:3%}
+.tag.ready{right:-6%;top:80%;padding:10px 18px 10px 11px;border-radius:20px;text-align:left}
+.tag.ready em{background:#e4f7ec;color:#1f9d5c}
+.tag.ready b{display:block;font-size:14.5px;font-weight:700;line-height:1.15}
+.tag.ready small{display:block;font-size:12.5px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.spark{position:absolute;z-index:1;width:20px;height:20px;background:#fff;filter:drop-shadow(0 0 5px rgba(255,255,255,.9));clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:.9;animation:twinkle 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*-.7s)}
+@keyframes twinkle{0%,100%{transform:scale(.3) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:.95}}
+@media(max-width:720px){.tag.t2,.tag.t3{display:none}.tag{font-size:13px;padding:7px 12px 7px 8px}.tag em{width:24px;height:24px}.tag.t1{left:3%;top:-4%}.tag.t4{right:3%;top:1%}.tag.ready{right:3%;top:87%;padding:8px 13px 8px 9px}.art{width:100vw;margin-left:-50vw;top:6vw}.stage{height:105vw}.gauge{width:128vw}}
 
-      /* Facts: dark tiles with big bright numbers. Each one is a fact about the app, not a count of users. */
-      .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:10px 0 clamp(50px,8vw,100px)}
-      .fact{position:relative;overflow:hidden;min-height:188px;padding:22px;border-radius:26px;display:grid;align-content:end;gap:6px;color:#fff;background:radial-gradient(120% 90% at 50% -40%,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 58%),radial-gradient(90% 80% at 0% 100%,rgba(255,138,102,.34),transparent 60%),radial-gradient(90% 80% at 100% 100%,rgba(122,77,255,.5),transparent 62%),linear-gradient(180deg,#2c2136,#120e17);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.08),0 34px 50px -34px rgba(122,77,255,.8)}
-      .fact b{font-size:clamp(44px,5.4vw,74px);font-weight:760;letter-spacing:-.06em;line-height:.9;background:linear-gradient(180deg,#fff 20%,#ffd9cf 60%,#cdbcff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 14px rgba(122,77,255,.55))}
-      .fact b small{font-size:.46em;letter-spacing:-.03em}
-      .fact span{font-size:15.5px;font-weight:560;color:rgba(255,255,255,.86)}
-      @media (max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact{min-height:150px;padding:18px}}
+/* Three things that are true, as glossy tiles. */
+.proof{padding:clamp(40px,6vw,64px) 0 0}
+.madefor{font-size:15.5px;font-weight:620;color:var(--ink2)}
+.madefor small{display:block;margin-top:5px;font-size:14px;font-weight:500;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.tile{position:relative;aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center;padding:0 16px 9%;border-radius:40px;overflow:hidden;color:#fff;background:#120c26 center top/cover no-repeat;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.07),0 44px 60px -40px var(--glow,rgba(122,77,255,.9)),0 2px 4px rgba(28,21,34,.12);transition:transform .6s var(--ease)}
+.tile:hover{transform:translateY(-6px) scale(1.012)}
+.tile::before{content:"";position:absolute;top:-30%;bottom:-30%;left:-70%;width:45%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);animation:sheen 6s var(--ease) infinite;animation-delay:calc(var(--i)*.5s)}
+.tile::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(180deg,rgba(14,4,18,0),rgba(14,4,18,.72))}
+.tile b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tile span{position:relative;z-index:2;font-size:clamp(16px,1.9vw,23px);font-weight:650;letter-spacing:-.02em;text-align:center}
+@media(max-width:760px){.tiles{grid-template-columns:1fr;gap:12px}.tile{aspect-ratio:1.18/1;border-radius:30px;padding-bottom:7%}}
 
-      section{scroll-margin-top:96px}
-      .section{padding:clamp(48px,8vw,104px) 0}
-      .head{display:grid;gap:16px;margin-bottom:clamp(26px,4vw,48px);max-width:820px}
+/* The long sections sit on white sheets, on the tinted ground. */
+#clip,#how,#creators,#features,#faq{margin:14px 10px;border:1px solid transparent;border-radius:clamp(28px,4vw,48px);background:linear-gradient(180deg,#fff,#fffdff) padding-box,linear-gradient(160deg,rgba(255,190,165,.55),rgba(255,255,255,.9) 30%,rgba(255,255,255,.9) 62%,rgba(190,165,255,.6)) border-box;box-shadow:0 40px 70px -56px rgba(120,36,140,.4)}
+/* Meet Clip. */
+.meet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.card{position:relative;padding:26px;border:1px solid transparent;border-radius:32px;background:radial-gradient(95% 75% at 100% 100%,rgba(122,77,255,.08),transparent 70%) padding-box,var(--glass) padding-box,var(--edge) border-box;box-shadow:var(--lift);overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(340px circle at var(--mx,50%) var(--my,-30%),rgba(122,77,255,.16),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 40px 56px -30px rgba(182,63,208,.5),0 4px 10px -5px rgba(120,36,140,.2),inset 0 1px 0 #fff}
+.card:hover::before{opacity:1}
+.card h3{font-size:24px;font-weight:760;letter-spacing:-.035em;line-height:1.1}
+.card p{margin-top:8px;color:var(--ink2);font-size:16px;text-wrap:pretty}
+.meet-art{position:relative;height:250px;margin:-6px -6px 18px;border-radius:24px;overflow:hidden;background:var(--sky);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.meet-art::before{content:"";position:absolute;left:68%;top:52%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.14) 0 7deg,transparent 7deg 24deg);-webkit-mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 55%,transparent 100%);animation:turn 80s linear infinite}
+.meet-art .who{position:absolute;right:1.500%;bottom:-6%;width:60%;filter:drop-shadow(0 18px 18px rgba(60,30,110,.25));transition:transform .6s var(--spring)}
+.card:hover .meet-art .who{transform:translateY(-6px) rotate(-4deg) scale(1.06)}
+.say{position:absolute;left:14px;max-width:46%;padding:9px 13px;border-radius:16px 16px 16px 5px;background:#fff;font-size:13.5px;font-weight:650;line-height:1.3;box-shadow:0 10px 20px -12px rgba(60,20,90,.5);opacity:0;animation:say 7s var(--ease) infinite}
+.say.a{top:18px}.say.b{top:86px;background:linear-gradient(180deg,#3a2c46,#1b1421);color:#fff;border-radius:16px 16px 5px 16px;animation-delay:1.6s}.say.c{top:150px;animation-delay:3.1s}
+@keyframes say{0%{opacity:0;transform:translateY(10px) scale(.94)}6%,84%{opacity:1;transform:none}92%,100%{opacity:0}}
+.pace{position:absolute;left:18px;bottom:52px;display:flex;align-items:flex-end;gap:5px;height:84px}
+.pace::after{content:attr(data-of);position:absolute;left:0;top:calc(100% + 8px);font-size:12.5px;font-weight:720;color:#fff;text-shadow:0 1px 3px rgba(90,10,80,.5);white-space:nowrap}
+.pace i{width:9px;border-radius:5px;background:#fff;height:calc(var(--h)*1%);animation:beat 1.4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.17s)}
+.pace.two{left:98px}.pace:not(.two) i{background:rgba(255,255,255,.62)}
+@keyframes beat{to{height:calc(var(--h)*.45%)}}
+.rankrow{position:absolute;left:16px;top:18px;display:flex;flex-direction:column;gap:8px}
+.rankrow span{display:flex;align-items:center;gap:8px;padding:7px 13px 7px 8px;border-radius:999px;background:#fff;font-size:13.5px;font-weight:720;box-shadow:0 10px 20px -12px rgba(60,20,90,.5);animation:fade .8s var(--ease) backwards;animation-delay:calc(var(--i)*.25s)}
+.rankrow span svg{width:25px;height:25px}
+@media(max-width:900px){.meet-grid{grid-template-columns:1fr}}
 
-      /* Before and after: the same take, twice */
-      .ba{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,60px);align-items:center}
-      .ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,20px)}
-      .clip{margin:0;display:grid;gap:10px}
-      .clip figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;font-weight:620}
-      .clip figcaption b{font-family:"Geist Mono",ui-monospace,monospace;font-size:17px;font-weight:640}
-      .clip .frame{position:relative;border-radius:26px;overflow:hidden;background:#17131c;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 34px 54px -34px rgba(90,42,122,.7)}
-      .clip video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
-      .clip.after .frame{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--violet),0 36px 60px -30px rgba(122,77,255,.9)}
-      .clip.after figcaption b{color:var(--red)}
-      .time{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-top:24px;font-family:"Geist Mono",ui-monospace,monospace;font-size:clamp(30px,4.4vw,54px);font-weight:640;letter-spacing:-.04em}
-      .time s{color:var(--ink-3);text-decoration-thickness:3px}
-      .time small{font-family:Inter,sans-serif;font-size:14px;font-weight:560;letter-spacing:0;color:var(--ink-3)}
-      @media (max-width:900px){.ba{grid-template-columns:1fr}}
+/* A band of the creator lines, with Clip riding along. */
+.band{padding:6px 0;overflow:hidden}
+.band-in{display:flex;gap:14px;width:max-content;padding:18px 0;animation:slide 28s linear infinite}
+.band span{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;border-radius:999px;font-size:clamp(18px,2.1vw,25px);font-weight:720;letter-spacing:-.035em;white-space:nowrap;background:#fff;box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(60,30,90,.06),0 14px 24px -20px rgba(70,40,120,.45)}
+.band span:nth-child(3n){background:linear-gradient(120deg,#f4583f,#e42a50 52%,#b8309c);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 24px -16px rgba(238,47,85,.7)}
+.band img{width:34px;height:auto}
+@keyframes slide{to{transform:translateX(-50%)}}
 
-      /* How it works: three steps, three screens */
-      .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-      .step{overflow:hidden;padding:26px 26px 0;display:grid;gap:10px;align-content:start}
-      .step .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;font-family:"Geist Mono",ui-monospace,monospace;font-size:16px;font-weight:660;color:var(--go-text);background:var(--ink-card);box-shadow:var(--ink-glow)}
-      .step p{color:var(--ink-2);font-size:16px}
-      .step .phone{width:78%;margin:16px auto -34%;border-radius:38px;padding:7px}
-      .step .phone img{border-radius:32px}.step .phone::after{inset:7px;border-radius:32px}
-      @media (max-width:900px){.steps{grid-template-columns:1fr}.step .phone{width:64%;margin-bottom:-52%}}
+/* How it works: the same take, before and after. */
+.how-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.times{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 14px;margin-top:28px;font-weight:850;letter-spacing:-.05em;font-size:clamp(40px,5vw,60px);line-height:1}
+.times small{font-size:15px;font-weight:600;letter-spacing:0;color:var(--mute)}
+.times .to{color:var(--violet)}
+.times svg{width:30px;height:30px;color:var(--mute);animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.steps{display:grid;gap:14px;margin-top:30px;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:14px;align-items:flex-start;font-size:16.5px;color:var(--ink2)}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--violet-soft);color:var(--violet);font-size:15px;font-weight:780}
+.steps b{color:var(--ink);font-weight:750}
+/* A take being cut, drawn: the pauses, retake and filler turn red and close up, and the clock drops. One 7 s loop. */
+.cutshow{position:relative;display:grid;align-content:end;justify-items:center;min-height:clamp(430px,44vw,540px);padding:26px;border-radius:36px;overflow:hidden;background:var(--sky);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 44px 60px -42px rgba(182,63,208,.95)}
+.cutshow::before{content:"";position:absolute;left:50%;top:34%;width:150%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.15) 0 7deg,transparent 7deg 24deg);-webkit-mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 55%,transparent 100%);animation:turn 80s linear infinite}
+.cutshow>img{position:relative;width:min(56%,290px);height:auto;margin-bottom:-14px;filter:drop-shadow(0 22px 20px rgba(80,10,80,.42));animation:bob 4s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-9px) rotate(1.5deg)}}
+.cutcard{position:relative;width:100%;padding:20px 22px 18px;border:1px solid transparent;border-radius:28px;background:var(--glass) padding-box,var(--edge) border-box;box-shadow:0 26px 40px -20px rgba(80,10,90,.6),inset 0 1px 0 #fff}
+.cuthead,.cutfoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cuthead b{font-size:17px;font-weight:780;letter-spacing:-.03em}
+.clock{display:grid;min-width:74px;font-size:26px;font-weight:850;letter-spacing:-.05em;line-height:1;text-align:right}
+.clock u{grid-area:1/1;text-decoration:none}.clock u+u{color:#d8265a;opacity:0}
+.take{position:relative;display:flex;height:92px;margin:16px 0 14px;padding:8px;border-radius:18px;overflow:hidden;background:#f3ecf8;box-shadow:inset 0 1px 3px rgba(60,20,90,.12)}
+.take span{position:relative;flex:none;display:flex;align-items:center;justify-content:space-evenly;width:calc(var(--w)*1%);height:100%;overflow:hidden}
+.take i{flex:none;width:3px;height:calc(var(--h)*.78%);border-radius:3px;background:linear-gradient(180deg,#9a7efb,#7a4dff)}
+.take .bad i{background:#b8acc4}
+.take em{position:absolute;left:50%;top:5px;translate:-50% 0;padding:3px 7px;border-radius:99px;background:#d8224a;color:#fff;font-size:11px;font-style:normal;font-weight:740;letter-spacing:-.01em;white-space:nowrap;opacity:0}
+.take .bad::before{content:"";position:absolute;inset:0 1px;border-radius:9px;background:linear-gradient(180deg,rgba(255,122,92,.3),rgba(238,47,85,.34));opacity:0}
+.take s{position:absolute;left:8px;top:0;bottom:0;width:3px;border-radius:3px;background:#1c1522;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+.cutfoot{font-size:14px;font-weight:680;color:var(--mute)}
+.gone{color:#c71f4c;opacity:0}
+.take .bad{animation:shut 7s var(--ease) infinite}.take .bad::before,.take em{animation:flag 7s linear infinite;animation-delay:calc(var(--n)*.17s)}
+.take s{animation:sweep 7s linear infinite}.clock u{animation:was 7s linear infinite}.clock u+u,.gone{animation:now 7s linear infinite}
+@keyframes sweep{0%{left:8px;opacity:1}30%{left:calc(100% - 11px);opacity:1}35%,100%{left:calc(100% - 11px);opacity:0}}
+@keyframes flag{0%,6%{opacity:0}10%,44%{opacity:1}50%,100%{opacity:0}}
+@keyframes shut{0%,44%{width:calc(var(--w)*1%)}58%,95%{width:0}100%{width:calc(var(--w)*1%)}}
+@keyframes was{0%,46%{opacity:1;transform:none}52%,95%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}
+@keyframes now{0%,48%{opacity:0;transform:translateY(10px)}55%,94%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@media(max-width:560px){.cutshow{padding:14px;min-height:400px;border-radius:28px}.cutcard{padding:17px 16px 15px}.take i:nth-child(2n){display:none}.take em{padding:3px 4px;font-size:9px;letter-spacing:-.03em}.take .bad[style*="--w:6;"] em{display:none}}
+/* Before and after (Dec 25 2026): the founder's own take, raw beside the BatchShoot cut. */
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2vw,18px)}
+.clip-card{margin:0;text-align:center}
+.clip-card figcaption b{display:block;font-size:clamp(19px,2.2vw,24px);font-weight:820;letter-spacing:-.04em}
+.clip-card.after figcaption b{color:#d02f86}
+.clip-card figcaption small{display:block;margin:2px 0 12px;color:var(--mute);font-size:14px}
+.frame{position:relative;cursor:pointer;aspect-ratio:9/16;border-radius:clamp(20px,2.6vw,30px);overflow:hidden;background:#17111c;box-shadow:0 0 0 1px rgba(60,30,90,.1),0 36px 50px -36px rgba(70,40,120,.6);-webkit-tap-highlight-color:transparent}
+.after .frame{box-shadow:0 0 0 3px #fff,0 0 0 5.5px rgba(214,48,150,.6),0 40px 56px -30px rgba(182,63,208,.95)}
+.frame video{display:block;width:100%;height:100%;object-fit:cover;transition:filter .45s var(--ease)}
+.frame .len{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:999px;background:rgba(20,14,26,.62);color:#fff;font-size:13px;font-weight:720;font-variant-numeric:tabular-nums;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,rgba(20,10,30,0),rgba(20,10,30,.6));pointer-events:none}
+.frame .prog{position:absolute;z-index:1;left:10px;right:10px;bottom:10px;height:5px;border-radius:99px;background:rgba(255,255,255,.36)}
+.frame .prog i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*100%);border-radius:99px;background:#fff;transition:width .3s linear}
+.after .prog i{background:linear-gradient(90deg,#ff7a5c,#ee2f55 55%,#a45bff)}
+.frame .prog u{position:absolute;left:39.200%;top:-4px;bottom:-4px;width:2.5px;border-radius:2px;background:#fff;box-shadow:0 0 0 1px rgba(20,14,26,.25)}
+.donechip{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;gap:7px;align-items:center;padding:10px 17px 10px 13px;border-radius:999px;background:#fff;color:var(--ink);font-size:15.5px;font-weight:800;letter-spacing:-.02em;box-shadow:0 18px 30px -14px rgba(20,8,40,.7);opacity:0;scale:.6;transition:opacity .25s,scale .5s var(--spring);pointer-events:none}
+.donechip svg{width:18px;height:18px;color:#18a070}
+.clip-card.done .donechip{opacity:1;scale:1}
+.clip-card.done video{filter:brightness(.6) saturate(.85)}
+.snd{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(20,14,26,.62);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,color .2s,scale .2s var(--spring)}
+.snd:active{scale:.9}
+.snd svg{width:18px;height:18px}
+.snd .on,.snd[aria-pressed=true] .off{display:none}
+.snd[aria-pressed=true] .on{display:block}
+.snd[aria-pressed=true]{background:#fff;color:var(--violet)}
+.clipnote{margin-top:14px;font-size:13.5px;color:var(--mute);text-align:center}
+@media(max-width:560px){.frame .len{left:8px;top:8px;padding:4px 8px;font-size:12px}.snd{width:32px;height:32px;right:6px;top:6px}.frame .prog{left:8px;right:8px;bottom:8px}.donechip{padding:8px 13px 8px 10px;font-size:14px}.clip-card figcaption small{font-size:13px}}
+@media(max-width:900px){.how-grid{grid-template-columns:1fr}}
 
-      /* Features */
-      .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-      .feat{grid-column:span 3;padding:28px;display:grid;gap:12px;align-content:start;overflow:hidden}
-      .feat.wide{grid-column:span 4}.feat.slim{grid-column:span 2}
-      .feat p{color:var(--ink-2);font-size:16px}
-      .feat .kicker{font-family:"Geist Mono",ui-monospace,monospace;font-size:11.5px;font-weight:580;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
-      .feat.shot{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);column-gap:22px;padding-bottom:0}
-      .feat.shot>div{display:grid;gap:12px;align-content:start;padding-bottom:28px}
-      .feat.shot .phone{align-self:end;margin-bottom:-46%;border-radius:36px;padding:7px}
-      .feat.shot .phone img{border-radius:30px}.feat.shot .phone::after{inset:7px;border-radius:30px}
-      .rows{display:grid;gap:8px;margin:6px 0 0;padding:0;list-style:none}
-      .rows li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:14px;font-size:14.5px;background:rgba(122,77,255,.06);box-shadow:inset 0 0 0 1px var(--line)}
-      .rows li em{flex:none;font-style:normal;font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:999px;color:#b4530a;background:rgba(255,170,60,.2)}
-      .rows li em.ok{color:#0f7a4d;background:rgba(40,190,120,.18)}.rows li em.cut{color:#c3214a;background:rgba(238,47,85,.14)}
-      @media (prefers-color-scheme:dark){.rows li em{color:#ffc27a}.rows li em.ok{color:#7be3b2}.rows li em.cut{color:#ff8fa8}}
-      @media (max-width:900px){.bento{grid-template-columns:1fr}.feat,.feat.wide,.feat.slim{grid-column:auto}.feat.shot{grid-template-columns:1fr}.feat.shot .phone{width:62%;margin:8px auto -58%}}
+/* Three panels: each shows one job being done. */
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(56px,8vw,96px)}
+.panel{position:relative;min-height:470px;padding:30px 26px 0;border-radius:36px;overflow:hidden;color:#fff;text-align:center}
+.panel h3{font-size:clamp(21px,2.1vw,26px);font-weight:740;letter-spacing:-.035em;line-height:1.14}
+.panel::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 34% at 14% 0,rgba(255,255,255,.42),transparent 70%)}
+.panel h3{position:relative}
+.p1{background:linear-gradient(165deg,#f8633f 0,#ef4256 60%,#dc2c68 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 40px 56px -44px rgba(238,47,85,.9)}
+.p2{background:linear-gradient(165deg,#ee3f70 0,#c63fb4 58%,#a13fd8 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 40px 56px -44px rgba(182,63,208,.9)}
+.p3{background:linear-gradient(165deg,#bb48d6 0,#8a4df2 58%,#6a3df0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 40px 56px -44px rgba(122,77,255,.9)}
+.mini{position:absolute;left:9%;right:9%;top:128px;bottom:-30px;padding:16px;border-radius:30px 30px 0 0;background:#fbf6fd;color:var(--ink);text-align:left;box-shadow:0 -10px 40px -10px rgba(0,0,0,.35);transition:transform .6s var(--ease)}
+.panel:hover .mini{transform:translateY(-12px)}
+.mini h4{margin:0 0 12px;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.line{display:flex;align-items:center;gap:8px;margin-top:8px;padding:9px 11px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:13.5px;font-weight:600}
+.line.cut{position:relative;color:#b6abc0;animation:cut 6s var(--ease) infinite;animation-delay:calc(var(--i)*.5s)}
+.line.cut::after{content:"";position:absolute;left:10px;right:10px;top:50%;height:2px;background:var(--rose);transform-origin:left;animation:strike 6s var(--ease) infinite;animation-delay:calc(var(--i)*.5s)}
+@keyframes strike{0%,12%{transform:scaleX(0)}24%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes cut{0%,12%{color:var(--ink)}24%,92%{color:#b6abc0}100%{color:var(--ink)}}
+.row{display:flex;align-items:center;gap:10px;margin-top:8px;padding:9px 11px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:13.5px;font-weight:650}
+.row em{flex:none;display:grid;place-items:center;width:31px;height:40px;border-radius:9px;background:var(--sky);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 5px 9px -5px rgba(182,63,208,.8)}
+.row em::after{content:"";width:0;height:0;margin-left:2px;border:5px solid transparent;border-left:8px solid #fff;border-right:0;filter:drop-shadow(0 1px 1px rgba(90,10,80,.4))}
+.row div{flex:1;min-width:0}
+.row u{display:block;height:5px;margin-top:6px;border-radius:9px;background:#ece4f4;overflow:hidden}
+.row u::after{content:"";display:block;height:100%;width:100%;border-radius:9px;background:var(--violet);transform-origin:left;animation:fill 6s var(--ease) infinite;animation-delay:calc(var(--i)*.7s)}
+@keyframes fill{0%{transform:scaleX(0)}30%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.row i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#21b36b;color:#fff;font-size:12px;font-style:normal;animation:tick 6s var(--spring) infinite;animation-delay:calc(var(--i)*.7s)}
+@keyframes tick{0%,26%{transform:scale(0)}34%,94%{transform:scale(1)}100%{transform:scale(0)}}
+.shot{position:relative;height:210px;border-radius:18px;overflow:hidden;background:var(--sky)}
+.shot img{position:absolute;left:50%;bottom:-6%;width:66%;transform:translateX(-50%)}
+.cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:19px;font-weight:850;letter-spacing:-.03em;color:#fff;text-shadow:0 2px 0 #17111c,0 0 12px rgba(23,17,28,.7)}
+.cap b{display:inline-block;opacity:0;animation:word 4.8s var(--spring) infinite;animation-delay:calc(var(--i)*.28s)}
+.cap b.hot{color:#ffe14d}
+@keyframes word{0%{opacity:0;transform:translateY(8px) scale(.8)}6%,78%{opacity:1;transform:none}86%,100%{opacity:0}}
+@media(max-width:900px){.panels{grid-template-columns:1fr}.panel{min-height:440px}}
 
-      /* On your phone: the dark band */
-      .band{position:relative;overflow:hidden;padding:clamp(30px,5vw,60px);border-radius:36px;color:#fff;background:radial-gradient(120% 70% at 50% -30%,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 60%),radial-gradient(70% 90% at 0% 100%,rgba(255,138,102,.3),transparent 60%),radial-gradient(70% 90% at 100% 100%,rgba(122,77,255,.5),transparent 62%),linear-gradient(180deg,#2a2033,#110d16);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.36),inset 0 0 0 1px rgba(255,255,255,.08),0 50px 80px -50px rgba(122,77,255,.85)}
-      .band .eyebrow{color:rgba(255,255,255,.72)}
-      .band h2 .accent{background:linear-gradient(100deg,#ffb199,#ff5f7e 46%,#b9a3ff);-webkit-background-clip:text;background-clip:text}
-      .band-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:end;margin-top:22px}
-      .band p{color:rgba(255,255,255,.8);font-size:17px}
-      .band a{color:#fff}
-      .ticks{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-      .ticks li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;font-size:16px;font-weight:560;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.07)}
-      .ticks li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:linear-gradient(135deg,#ff8a66,#ee2f55 55%,#7a4dff);-webkit-mask:radial-gradient(circle,#000 0 100%);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
-      @media (max-width:900px){.band-grid{grid-template-columns:1fr}}
+/* The tools, as cards. */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.tool{padding:24px}
+.tool.big{grid-column:span 2;grid-row:span 2;display:flex;align-items:flex-end;min-height:440px;padding:30px;border:0;background:var(--sky);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 40px 56px -40px rgba(182,63,208,.9)}
+.tool.big::after{content:"";position:absolute;left:68%;top:44%;width:130%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.14) 0 7deg,transparent 7deg 24deg);-webkit-mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.5) 55%,transparent 100%);animation:turn 80s linear infinite}
+.tool.big p{color:#fff!important;text-shadow:0 1px 6px rgba(110,10,80,.4)}
+.tool.big img{z-index:1}.tool.big div{z-index:2}
+.tool.big img{position:absolute;right:4%;top:3%;height:92%;width:auto;filter:drop-shadow(0 26px 24px rgba(60,30,110,.28));transition:transform .7s var(--spring)}
+.tool.big:hover img{transform:translateY(-8px) rotate(-2deg)}
+.tool.big div{position:relative;max-width:46%}
+.tool.big h3{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.045em}
+.tool.big p{font-size:17px}
+.tool.wide{grid-column:span 2}
+.tool em{display:grid;place-items:center;width:52px;height:52px;margin-bottom:18px;border-radius:17px;background:linear-gradient(140deg,#ece4ff,#ddd0ff);color:#6a3df2;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 16px -10px rgba(122,77,255,.6);transition:transform .5s var(--spring)}
+.tool:hover em{transform:rotate(-8deg) scale(1.1)}
+.tool em svg{width:25px;height:25px}
+.tool:nth-child(even) em{background:linear-gradient(140deg,#ffe6dc,#ffd3dd);color:#e4304f;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 16px -10px rgba(238,47,85,.6)}
+.tool h3{font-size:19px}.tool p{font-size:15px}
+@media(max-width:980px){.tools{grid-template-columns:repeat(2,1fr)}.tool.big{min-height:380px}}
+@media(max-width:560px){.tool.big{min-height:300px;padding:20px}.tool.big div{max-width:52%}.tool.big p{font-size:14px}.tools{gap:10px}.tool{padding:16px;border-radius:24px}.tool em{width:44px;height:44px;margin-bottom:12px;border-radius:14px}.tool h3{font-size:16.5px}.tool p{font-size:13.5px;line-height:1.4}}
 
-      /* The details: two plain lists */
-      .lists{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-      .list{padding:28px;display:grid;gap:14px;align-content:start}
-      .list ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-      .list li{position:relative;padding-left:22px;color:var(--ink-2);font-size:16px}
-      .list li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--grad)}
-      @media (max-width:900px){.lists{grid-template-columns:1fr}}
+/* Plans. */
+.plans-card{position:relative;margin-top:44px;padding:clamp(22px,4vw,48px);border-radius:clamp(28px,4vw,44px);background:linear-gradient(180deg,#fff,#faf6fe);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(60,30,90,.06),0 50px 80px -56px rgba(122,77,255,.55);overflow:hidden}
+.plans-card::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(122,77,255,.2),transparent 65%);animation:drift 14s ease-in-out infinite alternate}
+.plans-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);align-items:start}
+.ask{font-weight:750;letter-spacing:-.02em}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px}
+.seg button{min-height:44px;padding:0 17px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 16px -12px rgba(60,20,90,.5);font-size:15px;font-weight:680;transition:transform .2s var(--spring),background .2s,color .2s}
+.seg button:active{transform:scale(.95)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.bill{display:inline-flex;margin-bottom:14px;padding:4px;border-radius:999px;background:#f0e9f7}
+.bill button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:none;font-size:14.5px;font-weight:700;color:var(--ink2);transition:background .25s,color .25s,box-shadow .25s}
+.bill button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 6px 14px -8px rgba(60,20,90,.5)}
+.plan{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;padding:16px 18px;border:0;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line);text-align:left;transition:box-shadow .3s var(--ease),transform .3s var(--spring),background .3s}
+.plan:hover{transform:translateY(-2px)}
+.plan .dot{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #cfc3dd;transition:box-shadow .25s var(--ease)}
+.plan .name{flex:1;min-width:0}
+.plan .name b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.plan .name span{font-size:14.5px;color:var(--mute)}
+.plan .price{font-size:24px;font-weight:850;letter-spacing:-.04em;white-space:nowrap}
+.plan .price small{font-size:13px;font-weight:600;letter-spacing:0;color:var(--mute)}
+.plan[aria-pressed=true]{background:var(--violet-soft);box-shadow:0 0 0 2px var(--violet),0 20px 30px -22px rgba(122,77,255,.8)}
+.plan[aria-pressed=true] .dot{box-shadow:inset 0 0 0 7px var(--violet)}
+.plan .best{position:absolute;right:16px;top:-10px;padding:3px 10px;border-radius:999px;background:var(--violet);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.1em}
+.plan{position:relative}
+.gets h3{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.gets h3 b{color:var(--violet)}
+.gets ul{display:grid;gap:11px;margin:14px 0 26px;padding:0;list-style:none}
+.gets li{display:flex;gap:11px;align-items:flex-start;font-weight:620}
+.gets li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--violet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.gets .btn{width:100%}
+.gets .due{margin-top:14px;text-align:center;font-size:15px;color:var(--ink2)}
+.gets .due b{color:var(--ink)}
+.gets .small{margin-top:10px;text-align:center;font-size:13.5px;color:var(--mute)}
+.gets .small a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.plans-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.plan{padding:14px}.plan .price{font-size:21px}.plans-card{border-radius:30px}}
 
-      /* Questions */
-      .faq{display:grid;gap:10px}
-      .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
-      .faq-grid .head{position:sticky;top:110px;margin:0}
-      @media (max-width:900px){.faq-grid{grid-template-columns:1fr}.faq-grid .head{position:static;margin-bottom:8px}}
-      .faq details{border:1px solid transparent;border-radius:20px;background:var(--arc) padding-box,var(--glass) padding-box,var(--edge) border-box;box-shadow:var(--card-shadow)}
-      .faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-size:18px;font-weight:640;letter-spacing:-.015em;cursor:pointer;list-style:none}
-      .faq summary::-webkit-details-marker{display:none}
-      .faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:20px;font-weight:500;color:var(--go-text);background:var(--ink-card);box-shadow:var(--ink-glow);transition:transform .25s}
-      .faq details[open] summary::after{transform:rotate(45deg)}
-      .faq details p{padding:0 22px 22px;color:var(--ink-2);font-size:16.5px;max-width:70ch}
+/* Questions. */
+.faq{max-width:860px;margin:44px auto 0}
+.faq details{margin-top:10px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:box-shadow .3s var(--ease)}
+.faq details[open]{box-shadow:0 0 0 1px rgba(122,77,255,.3),0 26px 40px -30px rgba(122,77,255,.7)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-weight:720;letter-spacing:-.02em;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--violet-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a4dff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .4s var(--spring)}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq details p{padding:0 22px 22px;color:var(--ink2);animation:fade .5s var(--ease)}
+.faq details a{color:var(--violet);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.js .faq .more{display:none}.js .faq.all .more{display:block}
+.seeall{display:none;margin:22px auto 0;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);font-weight:720;color:var(--violet)}
+.js .seeall{display:block}.js .faq.all+.seeall{display:none}
 
-      /* Join */
-      .join{padding:clamp(30px,6vw,70px);text-align:center;display:grid;justify-items:center;gap:18px}
-      .join h2{font-size:clamp(40px,7vw,84px)}
-      .join .lead{margin-inline:auto}
-      .join .chips{justify-content:center;margin-top:8px}
+/* The close, and the footer inside it. */
+.end{margin:0;padding:clamp(110px,14vw,190px) 0 0;overflow:hidden;color:#fff;text-align:center}
+.end::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 34% at 50% 62%,rgba(120,0,60,.22),transparent 100%),linear-gradient(195deg,#7a4dff 0,#b63fd0 34%,#f2405c 70%,#ff7a52 104%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26%);mask-image:linear-gradient(180deg,transparent 0,#000 26%)}
+.end .rays{top:30%;width:clamp(640px,92vw,1180px)}
+.end .wrap{position:relative}
+.end h2{font-size:clamp(40px,6.8vw,86px)}
+.end .lede{margin-inline:auto;color:#fff;font-weight:520;text-shadow:0 1px 10px rgba(120,10,60,.35)}
+.end-clip{position:relative;width:clamp(200px,26vw,320px);aspect-ratio:524/480;margin:0 auto 6px}
+.foot{display:grid;grid-template-columns:1.4fr repeat(3,auto);gap:28px clamp(28px,5vw,72px);margin-top:clamp(64px,9vw,110px);padding:34px 0 30px;border-top:1px solid rgba(255,255,255,.34);text-align:left;font-size:15px}
+.foot .brand{display:inline-flex;align-items:center;padding:0;font-size:20px}
+.foot p{margin-top:12px;max-width:26em;color:#fff}
+.foot h3{margin-bottom:12px;font-size:12px;font-weight:760;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.foot a{display:block;padding:5px 0;color:#fff}
+.foot a.brand{color:#fff}
+.foot a:hover{text-decoration:underline;text-underline-offset:3px}
+.legal{padding:0 0 30px;text-align:left;font-size:13px;color:#fff}
+@media(max-width:760px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
 
-      .site-footer{padding:36px 0 46px;color:var(--ink-3);font-size:14.5px}
-      .site-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
-      .site-footer p{margin-right:auto}
-      .site-footer a{text-decoration:none}.site-footer a:hover{color:var(--ink)}
-      .socials{display:flex;gap:14px}.socials a{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 0 1px var(--line)}
+.bar{position:fixed;left:0;top:0;z-index:60;height:3px;width:100%;transform-origin:left;transform:scaleX(var(--read,0));background:linear-gradient(90deg,#ff7a52,#ee2f55 45%,#7a4dff)}
+/* Nothing off screen keeps moving: it saves the phone's battery. */
+.off,.off *,.off::before,.off::after,.off *::before,.off *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .gloss{background-position:130% 0,0 0,0 0}
+ html{scroll-behavior:auto}
+ .js [data-rise],.js h1 span i,.js .stage,.js .hero .chip-live,.js .hero .lede,.js .hero .cta-row,.js .hero .fine{opacity:1!important;transform:none!important}
+ .s-arc .fill{stroke-dashoffset:0}.say,.cap b{opacity:1}.row i{transform:none}
+}
+/* Phone width, last small fits: the two times share a line, words keep clear of the art. */
+@media(max-width:560px){.times{flex-wrap:nowrap;gap:8px}.times span{font-size:38px}.times small{font-size:13px;white-space:nowrap}.times svg{width:22px}.pace{left:15px;gap:4px}.pace i{width:7px}.pace.two{left:78px}.tool.big{min-height:390px}.tool.big img{height:70%;right:50%;translate:50% 0;top:4%}.tool.big div{max-width:none;width:100%;text-align:center}.hero .lede{text-wrap:balance}.stage{height:112vw}.hero::before{background:radial-gradient(130% 30% at 50% 36%,rgba(200,0,72,.72) 0,rgba(200,0,72,.6) 48%,transparent 100%),var(--sky);background-size:100% 100%,100% 100%,100% 100%,100% 118%}}
+h2 .gloss{display:inline-block}
+/* Creator videos: the section itself is written by tools/creator-videos.py, and only when there are real ones. */
+.reels{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(14px,2vw,24px);margin-top:44px}
+.creator{width:min(300px,100%);text-align:center}
+.reel{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:28px;overflow:hidden;cursor:pointer;background:#17111c;box-shadow:0 0 0 1px rgba(60,30,90,.1),0 36px 50px -32px rgba(182,63,208,.75);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.reel:hover{transform:translateY(-6px)}
+.reel.loud{box-shadow:0 0 0 3px #ee2f55,0 40px 56px -30px rgba(238,47,85,.85)}
+.reel video{display:block;width:100%;height:100%;object-fit:cover}
+.reel em{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px 0 11px;border-radius:999px;background:linear-gradient(180deg,#fff,#fbeef5);color:#1c1522;font-family:inherit;font-size:13.5px;font-weight:680;line-height:1;letter-spacing:-.01em;font-style:normal;box-shadow:0 10px 18px -8px rgba(40,10,50,.7)}
+.reel em svg{width:17px;height:17px}.reel .on,.reel.loud .offs{display:none}.reel.loud .on{display:inline}
+.creator b{display:block;margin-top:16px;font-size:18px;font-weight:780;letter-spacing:-.03em}
+.creator a,.creator small{display:inline-block;font-size:15px;color:var(--mute)}.creator a{padding:4px 0;text-decoration:underline;text-decoration-color:rgba(122,77,255,.4);text-underline-offset:3px}
+@media(max-width:720px){html{scroll-padding-top:28px}}
+@media(max-width:560px){.reels{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:6px 20px 46px;scrollbar-width:none}.reels::-webkit-scrollbar{display:none}.creator{flex:none;width:72%;scroll-snap-align:center}.creator:only-child{margin-inline:auto}}
 
-      @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-    </style>
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap">
-        <nav class="site-nav" aria-label="Site">
-          <a class="brand" href="./" aria-label="BatchShoot AI home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f4e8f1"/></linearGradient><radialGradient id="bsa" cx="0" cy="0" r=".8"><stop offset="0" stop-color="#ff7a5c" stop-opacity=".2"/><stop offset="1" stop-color="#ff7a5c" stop-opacity="0"/></radialGradient><radialGradient id="bsb" cx="1" cy="1" r=".8"><stop offset="0" stop-color="#7a4dff" stop-opacity=".22"/><stop offset="1" stop-color="#7a4dff" stop-opacity="0"/></radialGradient><linearGradient id="bsm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a66"/><stop offset="1" stop-color="#ee2f55"/></linearGradient><linearGradient id="bst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2031"/><stop offset="1" stop-color="#15171b"/></linearGradient><filter id="bss" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2.9" stdDeviation="3.1" flood-color="#5a2a7a" flood-opacity=".3"/></filter><filter id="bsu" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="4.5" stdDeviation="5.1" flood-color="#5a2a7a" flood-opacity=".38"/></filter><clipPath id="bsc"><rect width="120" height="120" rx="27"/></clipPath></defs><g clip-path="url(#bsc)"><rect width="120" height="120" fill="url(#bsg)"/><rect width="120" height="120" fill="url(#bsa)"/><rect width="120" height="120" fill="url(#bsb)"/><g transform="rotate(-19 59.44 67.28)" filter="url(#bss)"><rect x="30.32" y="22.48" width="51.52" height="80.64" rx="11.2" fill="#7a4dff"/></g><g transform="rotate(-7 59.44 63.92)" filter="url(#bss)"><rect x="32.56" y="19.12" width="51.52" height="80.64" rx="11.2" fill="url(#bsm)"/></g><g transform="rotate(6 61.68 58.32)"><rect x="37.04" y="15.76" width="53.76" height="82.88" rx="12.32" fill="url(#bst)" filter="url(#bsu)"/><path d="M56.75 44.43 L56.75 69.97 L78.03 57.2 Z" fill="#fff" stroke="#fff" stroke-width="4.93" stroke-linejoin="round"/></g></g><rect x="1" y="1" width="118" height="118" rx="26" fill="none" stroke="#7a4dff" stroke-opacity=".2" stroke-width="2"/></svg>BatchShoot AI</a>
-          <a class="link" href="#how">How it works</a>
-          <a class="link" href="#features">Features</a>
-          <a class="link" href="plans.html">Plans</a>
-          <a class="link" href="#questions">Questions</a>
-          <a class="link" href="support.html">Support</a>
-          <a class="btn small" href="#beta">Join the beta</a>
-        </nav>
-      </div>
-    </header>
+/* ── Dec 25: opening fits one screen, shorter sections, motion tied to the scroll ── */
+section{padding:clamp(48px,6vw,78px) 0}
+.proof{padding-top:clamp(26px,4vw,44px)}
+@media(min-width:721px) and (min-height:620px){
+ .hero{display:flex;margin:10px 10px 0;height:min(calc(100svh - 20px),900px);min-height:650px;padding:clamp(88px,10.5vh,116px) 0 0;border-radius:clamp(30px,4vw,48px);box-shadow:0 40px 70px -52px rgba(120,36,140,.55);transform-origin:50% 100%}
+ .hero::before{-webkit-mask-image:none;mask-image:none;border-radius:inherit}
+ .hero .wrap{display:flex;flex:1;flex-direction:column;align-items:center;min-height:0}
+ h1{font-size:clamp(40px,min(5.5vw,8vh),70px)}
+ .hero .lede{margin-top:12px;max-width:46em;font-size:clamp(16px,1.45vw,19px)}
+ .hero .cta-row{margin-top:20px}
+ .hero .fine{margin-top:12px;font-size:13.5px}
+ .stage{flex:1;width:100%;height:auto;min-height:0;margin-top:clamp(12px,2.2vh,26px);container-type:size}
+ .art{width:min(94cqw,117cqh);margin-left:0;transform:translateX(-48.5%)}
+ .gauge{width:min(96cqw,132cqh);top:56%}
+ .hero .rays{width:min(190cqw,250cqh)}
+ .tag.t1{left:auto;right:98%;top:9%}.tag.t2{left:auto;right:104%;top:38%}.tag.t3{left:auto;right:100%;top:68%}
+ .tag{white-space:nowrap}
+}
+/* What Clip does: three phones on colour, edge to edge with the sheets. */
+#does{padding:4px 0 clamp(8px,1.6vw,18px)}
+#does .wrap{width:auto;margin-inline:10px}
+#does .panels{margin-top:0}
+#does .panel{border-radius:clamp(28px,4vw,48px)}
+.mini{left:50%;right:auto;top:116px;bottom:-44px;width:min(80%,300px);translate:-50% 0;padding:48px 14px 16px;border:7px solid #1a1420;border-bottom:0;border-radius:46px 46px 0 0;box-shadow:0 0 0 1.5px rgba(255,255,255,.3),0 -16px 46px -14px rgba(30,0,50,.55)}
+.mini::before{content:"";position:absolute;left:50%;top:12px;width:76px;height:22px;margin-left:-38px;border-radius:99px;background:#1a1420}
+/* Closing: one screen and the footer. */
+.end{padding-top:clamp(84px,9vw,120px)}
+.end h2{font-size:clamp(40px,5.6vw,72px)}
+.end-clip{width:clamp(170px,19vw,236px)}
+.end .scan{margin-top:20px;padding:10px 20px 10px 10px}
+.end .scan svg{width:96px;height:96px}
+.foot{margin-top:clamp(40px,5.5vw,68px)}
+/* The tags round the phone pop in one after another. */
+.js .hero .tag{animation:bob 5s ease-in-out calc(var(--i)*-1.3s) infinite,tag-in .8s var(--spring) calc(1.5s + var(--i)*.13s) both}
+@keyframes tag-in{from{opacity:0;scale:.4}}
+/* Number tiles lean toward the pointer. */
+.js .tile.in:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px) scale(1.015);transition:transform .16s ease-out;transition-delay:0s}
+/* The band leans and speeds up with the scroll. */
+.band-in span{transform:skewX(var(--sk,0deg));transition:transform .25s ease-out}
+/* Sheets rise into place as they scroll in; the opening sinks back as it leaves. */
+@media (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()){
+  main>section.off{animation-play-state:running!important}
+  #clip,#how,#features,#faq,.plans-card{animation:sheet-in linear both;animation-timeline:view();animation-range:entry 0% entry 46%}
+  @media(min-width:721px) and (min-height:620px){.hero{animation:hero-out linear both;animation-timeline:view();animation-range:exit 0% exit 100%}}
+ }
+}
+@keyframes sheet-in{from{opacity:.45;transform:translateY(52px) scale(.958)}}
+@keyframes hero-out{to{opacity:.55;transform:translateY(-3%) scale(.94)}}
+/* Phones: the button to try it stays in reach once the opening has gone by. */
+.mcta{display:none}
+@media(max-width:720px){
+ .mcta{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:55;display:flex;align-items:center;gap:11px;padding:8px 8px 8px 10px;border-radius:999px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(60,30,90,.08),0 22px 40px -18px rgba(70,30,120,.6);color:var(--ink);text-decoration:none;transform:translateY(150%);transition:transform .55s var(--spring)}
+ .mcta.show{transform:none}
+ .mcta img{width:36px;height:36px;border-radius:11px}
+ .mcta span{flex:1;min-width:0;line-height:1.15}
+ .mcta b{display:block;font-size:15px;font-weight:760;letter-spacing:-.02em}
+ .mcta small{font-size:12.5px;font-weight:560;color:var(--mute)}
+ .mcta i{display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-style:normal;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(120deg,#f4583f,#e42a50 52%,#b8309c);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 18px -10px rgba(238,47,85,.8)}
+}
+/* Dec 25: the three phones each play a short story on a loop (cut, batch, captions). */
+.mini h4.swap{position:relative;height:19px}
+.swap span{position:absolute;left:0;top:0;white-space:nowrap}
+.m-cut .swap span:first-child{animation:p1-was 8s var(--ease) infinite}
+.m-cut .swap span:last-child{opacity:0;animation:p1-now 8s var(--ease) infinite}
+@keyframes p1-was{0%,56%{opacity:1;transform:none}60%,96%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:none}}
+@keyframes p1-now{0%,57%{opacity:0;transform:translateY(8px)}62%,95%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+.meter{position:relative;height:24px;margin:0 0 2px}
+.meter u{position:absolute;left:0;right:46px;top:9px;height:6px;border-radius:9px;background:#ece4f4;overflow:hidden;animation:p1-bar 8s linear infinite}
+.meter u::after{content:"";display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ff7a52,#ee2f55 55%,#7a4dff);transform-origin:left;animation:p1-fill 8s linear infinite}
+@keyframes p1-fill{0%,6%{transform:scaleX(0)}54%,100%{transform:scaleX(1)}}
+@keyframes p1-bar{0%,56%{opacity:1}60%,96%{opacity:0}100%{opacity:1}}
+@property --n{syntax:"<integer>";initial-value:0;inherits:false}
+.meter b{position:absolute;right:0;top:3px;font-size:13px;font-weight:800;color:var(--violet);font-variant-numeric:tabular-nums;counter-reset:n var(--n);animation:p1-n 8s linear infinite,p1-bar 8s linear infinite}
+.meter b::after{content:counter(n) "%"}
+@keyframes p1-n{0%,6%{--n:0}54%,100%{--n:100}}
+.done{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 11px 0 3px;border-radius:99px;background:#e6f7ee;color:#147a48;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;opacity:0;transform-origin:left center;animation:p1-done 8s var(--spring) infinite}
+.done i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#21b36b;color:#fff;font-size:11px;font-style:normal}
+.done s{color:#6fa88a}
+@keyframes p1-done{0%,58%{opacity:0;transform:scale(.6)}64%,95%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+.m-cut .line{margin-top:6px;padding-block:8px}
+.m-cut .line.cut{overflow:hidden;max-height:40px;animation:p1-c1 8s var(--ease) infinite;animation-delay:0s}
+.m-cut .line.c2{animation-name:p1-c2}
+.m-cut .line.cut::after{animation:p1-s1 8s var(--ease) infinite;animation-delay:0s}
+.m-cut .line.c2::after{animation-name:p1-s2}
+@keyframes p1-c1{0%,18%{color:var(--ink);max-height:40px;margin-top:6px;padding-block:8px;opacity:1}24%,58%{color:#b6abc0;max-height:40px;margin-top:6px;padding-block:8px;opacity:1}65%,95%{color:#b6abc0;max-height:0;margin-top:0;padding-block:0;opacity:0}100%{color:var(--ink);max-height:40px;margin-top:6px;padding-block:8px;opacity:1}}
+@keyframes p1-c2{0%,36%{color:var(--ink);max-height:40px;margin-top:6px;padding-block:8px;opacity:1}42%,58%{color:#b6abc0;max-height:40px;margin-top:6px;padding-block:8px;opacity:1}65%,95%{color:#b6abc0;max-height:0;margin-top:0;padding-block:0;opacity:0}100%{color:var(--ink);max-height:40px;margin-top:6px;padding-block:8px;opacity:1}}
+@keyframes p1-s1{0%,18%{transform:scaleX(0)}24%,95%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes p1-s2{0%,36%{transform:scaleX(0)}42%,95%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+/* Batch: four takes are cut one after another, the count keeps up, then the alert drops in. */
+.count{position:absolute;right:14px;top:47px;height:22px;min-width:92px}
+.count b{position:absolute;right:0;top:0;padding:3px 9px;border-radius:99px;background:var(--violet-soft);color:#6a3df2;font-size:11.5px;font-weight:800;white-space:nowrap;opacity:0}
+.count b:last-child{background:#e6f7ee;color:#147a48}
+.m-batch .row{animation:8s var(--ease) infinite}
+.m-batch .row u::after{animation:8s linear infinite;animation-delay:0s}
+.m-batch .row i{animation:8s var(--spring) infinite;animation-delay:0s}
+.note{position:absolute;left:8px;right:8px;top:40px;display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:17px;background:rgba(255,255,255,.97);box-shadow:0 0 0 1px var(--line),0 16px 26px -14px rgba(40,10,70,.6);font-size:12px;line-height:1.25;color:var(--ink2);opacity:0;animation:p2-note 8s var(--spring) infinite}
+.note img{width:30px;height:30px;border-radius:8px}
+.note b{display:block;font-size:12.5px;color:var(--ink)}
+@keyframes p2-note{0%,67%{opacity:0;transform:translateY(-130%)}72%,91%{opacity:1;transform:none}95%,100%{opacity:0;transform:translateY(-130%)}}
+/* Captions: the switch goes on, the words land, then the three looks take turns. */
+.m-cap h4{display:flex;align-items:center;justify-content:space-between}
+.tog{flex:none;width:38px;height:22px;border-radius:99px;background:#d9cfe3;animation:p3-tog 9s var(--ease) infinite}
+.tog i{display:block;width:18px;height:18px;margin:2px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);animation:p3-knob 9s var(--spring) infinite}
+@keyframes p3-tog{0%,7%{background:#d9cfe3}11%,94%{background:#21b36b}100%{background:#d9cfe3}}
+@keyframes p3-knob{0%,7%{transform:none}11%,94%{transform:translateX(16px)}100%{transform:none}}
+.m-cap .shot{height:196px}
+.m-cap .cap b{padding:1px 6px;border-radius:7px;animation:p3-w 9s var(--spring) infinite,p3-look 9s var(--ease) infinite;animation-delay:calc(var(--i)*.27s),0s}
+.m-cap .cap b.hot{animation-name:p3-w,p3-hot}
+@keyframes p3-w{0%,11%{opacity:0;transform:translateY(8px) scale(.8)}15%,92%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+@keyframes p3-look{0%,36%{background-color:rgba(23,17,28,0);color:#fff;text-shadow:0 2px 0 #17111c,0 0 12px rgba(23,17,28,.7)}40%,64%{background-color:#17111c;color:#fff;text-shadow:0 0 0 rgba(23,17,28,0),0 0 0 rgba(23,17,28,0)}68%,100%{background-color:rgba(23,17,28,0);color:#ffe14d;text-shadow:0 2px 0 #17111c,0 0 12px rgba(23,17,28,.7)}}
+@keyframes p3-hot{0%,36%{background-color:rgba(255,225,77,0);color:#ffe14d;text-shadow:0 2px 0 #17111c,0 0 12px rgba(23,17,28,.7)}40%,64%{background-color:#ffe14d;color:#17111c;text-shadow:0 0 0 rgba(23,17,28,0),0 0 0 rgba(23,17,28,0)}68%,100%{background-color:rgba(255,225,77,0);color:#fff;text-shadow:0 2px 0 #17111c,0 0 12px rgba(23,17,28,.7)}}
+.looks{display:flex;gap:6px;margin-top:10px}
+.looks span{flex:1;padding:8px 0;border-radius:11px;background:#fff;box-shadow:0 0 0 1px var(--line);text-align:center;font-size:12.5px;font-weight:750;color:var(--ink2);animation:9s var(--ease) infinite}
+.looks .l1{animation-name:p3-l1}.looks .l2{animation-name:p3-l2}.looks .l3{animation-name:p3-l3}
+@keyframes p3-l1{0%,8%{background:#fff;color:var(--ink2)}11%,36%{background:var(--violet);color:#fff}40%,100%{background:#fff;color:var(--ink2)}}
+@keyframes p3-l2{0%,36%{background:#fff;color:var(--ink2)}40%,64%{background:var(--violet);color:#fff}68%,100%{background:#fff;color:var(--ink2)}}
+@keyframes p3-l3{0%,64%{background:#fff;color:var(--ink2)}68%,92%{background:var(--violet);color:#fff}96%,100%{background:#fff;color:var(--ink2)}}
+@media (prefers-reduced-motion:reduce){
+ .m-cut .swap span:first-child,.meter u,.meter b{opacity:0}.m-cut .swap span:last-child,.done,.count b:last-child{opacity:1}
+ .tog{background:#21b36b}.tog i{transform:translateX(16px)}.looks .l1{background:var(--violet);color:#fff}
+}
+/* Plans: the yearly saving is said out loud, and the trial reads as a badge. */
+.bill button small{margin-left:7px;padding:2px 7px;border-radius:99px;background:#e6f7ee;color:#147a48;font-size:11px;font-weight:800;letter-spacing:.01em}
+.gets .due{display:flex;width:fit-content;align-items:center;gap:8px;margin:14px auto 0;padding:7px 13px 7px 8px;border-radius:99px;background:var(--violet-soft);color:var(--ink2);font-size:14px}
+.gets .due::before{content:"3";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--violet);color:#fff;font-size:13px;font-weight:850}
+/* Features: the hand editor closes the grid on its own row. */
+.tool.full{grid-column:1/-1;display:flex;align-items:center;gap:20px}
+.tool.full em{margin-bottom:0;flex:none}
+.tool.full p{margin-top:4px}
+/* generated: batch rows and count */
+.m-batch .r0{animation-name:p2-r0}.m-batch .r0 u::after{animation-name:p2-f0}.m-batch .r0 i{animation-name:p2-t0}
+@keyframes p2-f0{0%,8%{transform:scaleX(0)}22%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes p2-t0{0%,22%{transform:scale(0)}26%,94%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes p2-r0{0%,7%{box-shadow:0 0 0 1px var(--line)}9%,21%{box-shadow:0 0 0 2px var(--violet),0 12px 18px -14px rgba(122,77,255,.9)}23%,100%{box-shadow:0 0 0 1px var(--line)}}
+.m-batch .r1{animation-name:p2-r1}.m-batch .r1 u::after{animation-name:p2-f1}.m-batch .r1 i{animation-name:p2-t1}
+@keyframes p2-f1{0%,22%{transform:scaleX(0)}36%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes p2-t1{0%,36%{transform:scale(0)}40%,94%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes p2-r1{0%,21%{box-shadow:0 0 0 1px var(--line)}23%,35%{box-shadow:0 0 0 2px var(--violet),0 12px 18px -14px rgba(122,77,255,.9)}37%,100%{box-shadow:0 0 0 1px var(--line)}}
+.m-batch .r2{animation-name:p2-r2}.m-batch .r2 u::after{animation-name:p2-f2}.m-batch .r2 i{animation-name:p2-t2}
+@keyframes p2-f2{0%,36%{transform:scaleX(0)}50%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes p2-t2{0%,50%{transform:scale(0)}54%,94%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes p2-r2{0%,35%{box-shadow:0 0 0 1px var(--line)}37%,49%{box-shadow:0 0 0 2px var(--violet),0 12px 18px -14px rgba(122,77,255,.9)}51%,100%{box-shadow:0 0 0 1px var(--line)}}
+.m-batch .r3{animation-name:p2-r3}.m-batch .r3 u::after{animation-name:p2-f3}.m-batch .r3 i{animation-name:p2-t3}
+@keyframes p2-f3{0%,50%{transform:scaleX(0)}64%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes p2-t3{0%,64%{transform:scale(0)}68%,94%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes p2-r3{0%,49%{box-shadow:0 0 0 1px var(--line)}51%,63%{box-shadow:0 0 0 2px var(--violet),0 12px 18px -14px rgba(122,77,255,.9)}65%,100%{box-shadow:0 0 0 1px var(--line)}}
+.count b:nth-child(1){animation:p2-n0 8s linear infinite}@keyframes p2-n0{0%,21%{opacity:1}23%,97%{opacity:0}100%{opacity:1}}
+.count b:nth-child(2){animation:p2-n1 8s linear infinite}@keyframes p2-n1{0%,22%{opacity:0}23%,35%{opacity:1}37%,100%{opacity:0}}
+.count b:nth-child(3){animation:p2-n2 8s linear infinite}@keyframes p2-n2{0%,36%{opacity:0}37%,49%{opacity:1}51%,100%{opacity:0}}
+.count b:nth-child(4){animation:p2-n3 8s linear infinite}@keyframes p2-n3{0%,50%{opacity:0}51%,63%{opacity:1}65%,100%{opacity:0}}
+.count b:nth-child(5){animation:p2-n4 8s linear infinite}@keyframes p2-n4{0%,64%{opacity:0}65%,93%{opacity:1}95%,100%{opacity:0}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BatchShoot AI","applicationCategory":"MultimediaApplication","operatingSystem":"iOS 17.0 or later","url":"https://batchshoot.com/","image":"https://batchshoot.com/assets/clip/mark-192.png","description":"AI video editor for iPhone. Cuts the pauses, restarts and filler from your takes, up to 30 videos at a time.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"19.99","highPrice":"719.99"},"publisher":{"@type":"Organization","name":"Universal AI LLC"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar" aria-hidden="true"></div>
 
-    <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="wrap hero-grid">
-          <div>
-            <p class="eyebrow">Batch editing for product videos</p>
-            <h1 id="hero-title"><span>Film 30.</span><span class="accent">Edit 30.</span></h1>
-            <p class="lead">Batch cut &amp; caption product videos on your iPhone. No upload needed.</p>
-            <div class="cta">
-              <a class="btn" href="#beta">Join the iPhone beta</a>
-              <a class="btn pearl" href="#see">See it cut a real take</a>
-            </div>
-            <!-- BETA-COPY -->
-            <p class="note">In beta on TestFlight. Not on the App Store yet.</p>
-            <ul class="chips" aria-label="At a glance">
-              <li>Up to 30 takes per batch</li>
-              <li>Edited on your iPhone</li>
-              <li>Every cut explained</li>
-              <li><a href="plans.html">Compare plans and trials</a></li>
-            </ul>
-          </div>
-          <div class="stage" aria-label="Three screens of the BatchShoot app">
-            <figure class="phone p-left"><img src="assets/app/batch.jpg" width="645" height="1398" alt="The Batch screen: one of one videos cut, ready to review." /></figure>
-            <figure class="phone p-right"><img src="assets/app/camera.jpg" width="645" height="1398" alt="The camera screen: a creator on camera, with 60 second and 3 minute lengths and a record button." /></figure>
-            <figure class="phone p-main"><img src="assets/app/editor.jpg" width="645" height="1398" alt="The editor: a one minute take cut to 27 seconds, with Balanced, Tight and Demo first versions." fetchpriority="high" /></figure>
-            <p class="tag t1" aria-hidden="true">This take<b>1:00 → 0:27</b></p>
-            <p class="tag t2" aria-hidden="true">Uploads<b>None</b></p>
-          </div>
-        </div>
-      </section>
+<header class="nav">
+ <div class="nav-in">
+  <a class="pill brand" href="./" aria-label="BatchShoot AI, home"><img src="assets/clip/mark-256.webp" alt="" width="40" height="40" /><span class="wm">BatchShoot <i>AI</i></span></a>
+  <nav class="pill links" aria-label="Sections">
+   <span class="ind" aria-hidden="true"></span>
+   <a href="#how">How it works</a><a href="#features">Features</a><a href="#plans">Plans</a><a href="#faq">Questions</a>
+  </nav>
+  <div class="pill"><a class="help" href="support.html">Support</a><a class="btn btn-ink" href="https://apps.apple.com/app/apple-store/id6823840814?pt=128096369&amp;ct=website&amp;mt=8">Try for free</a></div>
+ </div>
+</header>
 
-      <div class="wrap">
-        <div class="facts" aria-label="BatchShoot in four facts">
-          <div class="fact"><b>30</b><span>takes in one batch</span></div>
-          <div class="fact"><b>0</b><span>uploads. It is edited on your iPhone</span></div>
-          <div class="fact"><b>0:27</b><span>from a 1:00 take: the sample below, first cut</span></div>
-          <div class="fact"><b>1<small> tap</small></b><span>to undo any cut</span></div>
-        </div>
-      </div>
+<main id="main">
+<section class="hero on-sky" id="top" aria-labelledby="hero-title">
+ <div class="wrap">
+  <h1 id="hero-title"><span><i style="--i:0">Film it once.</i></span><span><i class="gloss" style="--i:1">Clip does the edit.</i></span></h1>
+  <p class="lede">You film. Clip cuts the pauses and retakes and hands back a video ready to post.</p>
+  <div class="cta-row">
+   <a class="btn btn-white" href="https://apps.apple.com/app/apple-store/id6823840814?pt=128096369&amp;ct=website&amp;mt=8">Try for free<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <span class="qr" tabindex="0" role="img" aria-label="Scan this code with your iPhone to open BatchShoot AI on the App Store"><svg viewBox="-2 -2 41 41" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="41" height="41" fill="#fff"/><path stroke="#1c1522" transform="translate(0,.5)" d="M0,0h7M8,0h2M12,0h1M15,0h2M18,0h7M27,0h2M30,0h7M0,1h1M6,1h1M8,1h1M11,1h1M20,1h1M23,1h2M26,1h1M28,1h1M30,1h1M36,1h1M0,2h1M2,2h3M6,2h1M9,2h3M13,2h3M18,2h1M22,2h4M28,2h1M30,2h1M32,2h3M36,2h1M0,3h1M2,3h3M6,3h1M8,3h1M11,3h2M15,3h3M20,3h1M22,3h1M25,3h4M30,3h1M32,3h3M36,3h1M0,4h1M2,4h3M6,4h1M15,4h1M17,4h3M22,4h1M24,4h1M26,4h3M30,4h1M32,4h3M36,4h1M0,5h1M6,5h1M9,5h2M17,5h5M24,5h2M28,5h1M30,5h1M36,5h1M0,6h7M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M24,6h1M26,6h1M28,6h1M30,6h7M8,7h1M12,7h5M21,7h1M23,7h1M0,8h1M2,8h2M5,8h3M9,8h1M12,8h1M14,8h3M18,8h1M22,8h1M25,8h2M30,8h1M33,8h1M35,8h2M0,9h1M3,9h3M7,9h1M9,9h1M11,9h2M14,9h3M19,9h8M28,9h1M30,9h2M33,9h1M35,9h1M1,10h2M4,10h1M6,10h3M11,10h1M14,10h2M17,10h4M23,10h1M28,10h2M31,10h1M0,11h1M8,11h2M11,11h3M15,11h1M20,11h1M22,11h4M28,11h2M34,11h1M0,12h1M6,12h3M11,12h1M16,12h2M24,12h7M32,12h2M35,12h2M0,13h4M8,13h4M13,13h1M17,13h1M19,13h2M24,13h1M26,13h3M30,13h4M35,13h2M3,14h6M12,14h1M14,14h1M16,14h6M24,14h1M32,14h1M34,14h2M0,15h1M2,15h1M10,15h2M15,15h2M20,15h4M27,15h1M29,15h1M31,15h2M2,16h2M6,16h1M9,16h2M12,16h3M16,16h3M22,16h1M24,16h2M30,16h1M32,16h5M1,17h1M4,17h2M7,17h1M9,17h2M13,17h1M16,17h2M19,17h1M21,17h2M24,17h2M28,17h2M31,17h1M33,17h4M1,18h1M5,18h2M9,18h1M14,18h4M22,18h1M24,18h1M26,18h1M28,18h1M30,18h3M35,18h2M1,19h3M5,19h1M11,19h2M17,19h3M22,19h1M24,19h1M29,19h1M31,19h2M35,19h1M0,20h1M2,20h1M4,20h1M6,20h4M12,20h3M16,20h4M21,20h1M28,20h2M31,20h4M36,20h1M0,21h1M2,21h4M7,21h1M10,21h1M12,21h2M16,21h1M19,21h3M23,21h2M28,21h2M33,21h1M2,22h2M5,22h2M9,22h1M14,22h1M16,22h1M20,22h6M29,22h1M31,22h1M35,22h2M0,23h2M5,23h1M7,23h1M9,23h4M14,23h1M16,23h5M22,23h1M24,23h2M27,23h1M29,23h1M32,23h3M36,23h1M0,24h1M3,24h1M6,24h1M10,24h1M19,24h5M25,24h1M30,24h3M34,24h1M1,25h2M5,25h1M8,25h2M11,25h1M13,25h1M16,25h5M22,25h1M24,25h2M29,25h1M31,25h1M33,25h1M35,25h2M1,26h1M5,26h2M8,26h1M10,26h2M13,26h1M15,26h3M19,26h1M22,26h1M24,26h1M26,26h1M28,26h1M32,26h1M34,26h2M0,27h1M2,27h1M5,27h1M7,27h3M13,27h2M16,27h1M18,27h6M27,27h1M30,27h1M35,27h2M3,28h1M5,28h2M9,28h1M12,28h2M15,28h1M18,28h1M20,28h4M25,28h1M27,28h6M35,28h2M8,29h1M10,29h1M12,29h1M14,29h2M20,29h1M23,29h3M28,29h1M32,29h1M34,29h1M36,29h1M0,30h7M8,30h1M10,30h1M12,30h1M14,30h5M25,30h2M28,30h1M30,30h1M32,30h1M34,30h1M36,30h1M0,31h1M6,31h1M8,31h1M10,31h2M13,31h1M15,31h2M18,31h1M20,31h2M24,31h1M28,31h1M32,31h1M35,31h1M0,32h1M2,32h3M6,32h1M12,32h5M19,32h2M23,32h4M28,32h6M0,33h1M2,33h3M6,33h1M8,33h1M11,33h1M15,33h1M18,33h2M21,33h2M28,33h3M32,33h2M0,34h1M2,34h3M6,34h1M8,34h1M10,34h1M13,34h2M17,34h2M24,34h3M30,34h1M32,34h1M35,34h1M0,35h1M6,35h1M9,35h3M14,35h1M16,35h1M18,35h1M20,35h1M22,35h2M25,35h2M28,35h1M31,35h4M0,36h7M8,36h1M13,36h1M15,36h1M17,36h2M20,36h1M22,36h1M24,36h3M32,36h2M35,36h2"/></svg>Scan with iPhone<span class="pop"><svg viewBox="-2 -2 41 41" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="41" height="41" fill="#fff"/><path stroke="#1c1522" transform="translate(0,.5)" d="M0,0h7M8,0h2M12,0h1M15,0h2M18,0h7M27,0h2M30,0h7M0,1h1M6,1h1M8,1h1M11,1h1M20,1h1M23,1h2M26,1h1M28,1h1M30,1h1M36,1h1M0,2h1M2,2h3M6,2h1M9,2h3M13,2h3M18,2h1M22,2h4M28,2h1M30,2h1M32,2h3M36,2h1M0,3h1M2,3h3M6,3h1M8,3h1M11,3h2M15,3h3M20,3h1M22,3h1M25,3h4M30,3h1M32,3h3M36,3h1M0,4h1M2,4h3M6,4h1M15,4h1M17,4h3M22,4h1M24,4h1M26,4h3M30,4h1M32,4h3M36,4h1M0,5h1M6,5h1M9,5h2M17,5h5M24,5h2M28,5h1M30,5h1M36,5h1M0,6h7M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M24,6h1M26,6h1M28,6h1M30,6h7M8,7h1M12,7h5M21,7h1M23,7h1M0,8h1M2,8h2M5,8h3M9,8h1M12,8h1M14,8h3M18,8h1M22,8h1M25,8h2M30,8h1M33,8h1M35,8h2M0,9h1M3,9h3M7,9h1M9,9h1M11,9h2M14,9h3M19,9h8M28,9h1M30,9h2M33,9h1M35,9h1M1,10h2M4,10h1M6,10h3M11,10h1M14,10h2M17,10h4M23,10h1M28,10h2M31,10h1M0,11h1M8,11h2M11,11h3M15,11h1M20,11h1M22,11h4M28,11h2M34,11h1M0,12h1M6,12h3M11,12h1M16,12h2M24,12h7M32,12h2M35,12h2M0,13h4M8,13h4M13,13h1M17,13h1M19,13h2M24,13h1M26,13h3M30,13h4M35,13h2M3,14h6M12,14h1M14,14h1M16,14h6M24,14h1M32,14h1M34,14h2M0,15h1M2,15h1M10,15h2M15,15h2M20,15h4M27,15h1M29,15h1M31,15h2M2,16h2M6,16h1M9,16h2M12,16h3M16,16h3M22,16h1M24,16h2M30,16h1M32,16h5M1,17h1M4,17h2M7,17h1M9,17h2M13,17h1M16,17h2M19,17h1M21,17h2M24,17h2M28,17h2M31,17h1M33,17h4M1,18h1M5,18h2M9,18h1M14,18h4M22,18h1M24,18h1M26,18h1M28,18h1M30,18h3M35,18h2M1,19h3M5,19h1M11,19h2M17,19h3M22,19h1M24,19h1M29,19h1M31,19h2M35,19h1M0,20h1M2,20h1M4,20h1M6,20h4M12,20h3M16,20h4M21,20h1M28,20h2M31,20h4M36,20h1M0,21h1M2,21h4M7,21h1M10,21h1M12,21h2M16,21h1M19,21h3M23,21h2M28,21h2M33,21h1M2,22h2M5,22h2M9,22h1M14,22h1M16,22h1M20,22h6M29,22h1M31,22h1M35,22h2M0,23h2M5,23h1M7,23h1M9,23h4M14,23h1M16,23h5M22,23h1M24,23h2M27,23h1M29,23h1M32,23h3M36,23h1M0,24h1M3,24h1M6,24h1M10,24h1M19,24h5M25,24h1M30,24h3M34,24h1M1,25h2M5,25h1M8,25h2M11,25h1M13,25h1M16,25h5M22,25h1M24,25h2M29,25h1M31,25h1M33,25h1M35,25h2M1,26h1M5,26h2M8,26h1M10,26h2M13,26h1M15,26h3M19,26h1M22,26h1M24,26h1M26,26h1M28,26h1M32,26h1M34,26h2M0,27h1M2,27h1M5,27h1M7,27h3M13,27h2M16,27h1M18,27h6M27,27h1M30,27h1M35,27h2M3,28h1M5,28h2M9,28h1M12,28h2M15,28h1M18,28h1M20,28h4M25,28h1M27,28h6M35,28h2M8,29h1M10,29h1M12,29h1M14,29h2M20,29h1M23,29h3M28,29h1M32,29h1M34,29h1M36,29h1M0,30h7M8,30h1M10,30h1M12,30h1M14,30h5M25,30h2M28,30h1M30,30h1M32,30h1M34,30h1M36,30h1M0,31h1M6,31h1M8,31h1M10,31h2M13,31h1M15,31h2M18,31h1M20,31h2M24,31h1M28,31h1M32,31h1M35,31h1M0,32h1M2,32h3M6,32h1M12,32h5M19,32h2M23,32h4M28,32h6M0,33h1M2,33h3M6,33h1M8,33h1M11,33h1M15,33h1M18,33h2M21,33h2M28,33h3M32,33h2M0,34h1M2,34h3M6,34h1M8,34h1M10,34h1M13,34h2M17,34h2M24,34h3M30,34h1M32,34h1M35,34h1M0,35h1M6,35h1M9,35h3M14,35h1M16,35h1M18,35h1M20,35h1M22,35h2M25,35h2M28,35h1M31,35h4M0,36h7M8,36h1M13,36h1M15,36h1M17,36h2M20,36h1M22,36h1M24,36h3M32,36h2M35,36h2"/></svg>Point your iPhone camera here</span></span>
+  </div>
+  <p class="fine">On the App Store · Three days free for eligible new subscribers · iOS 17 or later</p>
 
-      <section class="section" id="see" aria-labelledby="see-title">
-        <div class="wrap ba">
-          <div>
-            <p class="eyebrow">See it</p>
-            <h2 id="see-title">The same take. <span class="accent">Before and after.</span></h2>
-            <p class="lead" style="margin-top:18px">Left: the take as it was filmed, pauses and restarts included. Right: BatchShoot&rsquo;s first cut of it, with captions on.</p>
-            <p class="time" aria-label="One minute cut to 27 seconds"><s>1:00</s><span class="accent">0:27</span><small>this take, first cut</small></p>
-            <p class="note">Both clips loop their first 20 seconds, without sound.</p>
-          </div>
-          <div class="ba-pair">
-            <figure class="clip">
-              <figcaption>As filmed <b>1:00</b></figcaption>
-              <div class="frame"><video src="assets/app/raw.mp4" poster="assets/app/raw.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The take as filmed: a creator shows a hoodie, with pauses."></video></div>
-            </figure>
-            <figure class="clip after">
-              <figcaption>First cut <b>0:27</b></figcaption>
-              <div class="frame"><video src="assets/app/cut.mp4" poster="assets/app/cut.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The same take after BatchShoot's first cut, with captions."></video></div>
-            </figure>
-          </div>
-        </div>
-      </section>
+  <div class="stage" aria-hidden="true">
+   <div class="rays"></div>
+   <svg class="gauge" viewBox="0 0 100 100"><path class="dots" d="M10.500 76A47 47 0 1 1 89.500 76"/><path class="track" pathLength="100" d="M14.800 72A42 42 0 1 1 85.200 72"/><path class="run" pathLength="100" d="M14.800 72A42 42 0 1 1 85.200 72"/></svg>
+   <span class="spark" style="--i:0;left:12%;top:6%"></span><span class="spark" style="--i:1;left:84%;top:30%;width:15px;height:15px"></span><span class="spark" style="--i:2;left:22%;top:62%;width:14px;height:14px"></span><span class="spark" style="--i:3;left:74%;top:2%"></span>
+   <div class="art"><div class="art-in">
+    <div class="screen">
+     <div class="s-band"></div><div class="s-rays"></div><div class="s-island"></div><div class="s-time">9:41</div>
+     <div class="s-hi">Hi there</div><div class="s-rank"><svg class="emblem is-rank" viewBox="0 0 64 64" aria-hidden="true" style="--emblem-glow:#f08a4b"><defs><linearGradient id="a_R_0_r" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#ffe0c6"></stop><stop offset=".5" stop-color="#c8703c"></stop><stop offset="1" stop-color="#8c4520"></stop></linearGradient><linearGradient id="a_R_0_f" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffc79e"></stop><stop offset=".55" stop-color="#f08a4b"></stop><stop offset="1" stop-color="#d9672c"></stop></linearGradient><linearGradient id="a_R_0_s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset=".5" stop-color="#fff" stop-opacity=".7"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient><clipPath id="a_R_0_c"><path d="M32 3.5 56.5 11.5V31c0 14.2-9.6 24.3-24.5 29.5C17.1 55.3 7.5 45.2 7.5 31V11.500Z" transform="translate(32 32) scale(.83) translate(-32 -32)"></path></clipPath></defs><path d="M32 3.5 56.5 11.5V31c0 14.2-9.6 24.3-24.5 29.5C17.1 55.3 7.5 45.2 7.5 31V11.500Z" fill="url(#a_R_0_r)"></path><path d="M32 3.5 56.5 11.5V31c0 14.2-9.6 24.3-24.5 29.5C17.1 55.3 7.5 45.2 7.5 31V11.500Z" transform="translate(32 32) scale(.83) translate(-32 -32)" fill="url(#a_R_0_f)"></path><g clip-path="url(#a_R_0_c)"><ellipse cx="32" cy="9" rx="36" ry="21" fill="#fff" opacity=".3"></ellipse><g transform="rotate(20 32 32)"><rect class="emblem-sweep" x="-30" y="-8" width="20" height="80" fill="url(#a_R_0_s)"></rect></g></g><path d="M32 3.5 56.5 11.5V31c0 14.2-9.6 24.3-24.5 29.5C17.1 55.3 7.5 45.2 7.5 31V11.500Z" transform="translate(32 32) scale(.83) translate(-32 -32)" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"></path><g transform="translate(20 20)" fill="#fff" class="emblem-glyph"><rect x="11" y="10.5" width="2" height="10.5" rx="1"></rect><path d="M12 14C7.2 14 4 10.8 4 6c4.8 0 8 3.2 8 8Z"></path><path d="M12 11.500c0-4.4 3-7.3 7.5-7.3 0 4.4-3 7.3-7.5 7.300Z"></path></g></svg>Rookie</div>
+     <div class="s-bubble" data-lines="Rinse and repeat.|Film today for day 4.|Let&rsquo;s go viral.|Three cuts ready.">Rinse and repeat.</div>
+     <div class="s-arc">
+      <svg viewBox="0 0 100 100"><path class="sdots" d="M8.500 86A54 54 0 1 1 91.500 86"/><path class="track" d="M14 82A46 46 0 1 1 86 82"/><path class="fill" d="M14 82A46 46 0 1 1 86 82"/><circle class="knob" cx="86" cy="82" r="3.4"/></svg>
+      <div class="s-clip"><div class="poses float" data-poses data-every="3200"><img class="on" src="assets/clip/idle.webp" alt="" /><img src="assets/clip/cheer.webp" alt="" loading="lazy" /><img src="assets/clip/tip.webp" alt="" loading="lazy" /><img src="assets/clip/hello.webp" alt="" loading="lazy" /></div></div>
+     </div>
+     <div class="s-big">Unlimited</div><div class="s-sub">cuts on your plan</div>
+     <div class="s-cards">
+      <div class="s-card"><em><img src="assets/clip/hello.webp" alt="" /></em><u class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></u><b>Talk to Clip</b><span>Say the edit and Clip does it</span></div>
+      <div class="s-card"><em class="tool-like"><svg class="tool-mark" data-kind="like" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="b_R_0_g" x1="6" y1="2" x2="42" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9a52"></stop><stop offset=".55" stop-color="#c93bd0"></stop><stop offset="1" stop-color="#6a35e8"></stop></linearGradient><linearGradient id="b_R_0_s" x1="24" y1="2" x2="24" y2="25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".58"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient><linearGradient id="b_R_0_d" x1="24" y1="30" x2="24" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".22"></stop></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="14.5" fill="url(#b_R_0_g)"></rect><rect x="2" y="2" width="44" height="44" rx="14.5" fill="url(#b_R_0_d)"></rect><path d="M2 16.5C2 8.5 8.5 2 16.5 2h15C39.5 2 46 8.5 46 16.5V19C36 24.5 12 24.5 2 19z" fill="url(#b_R_0_s)"></path><rect x="2.7" y="2.7" width="42.6" height="42.6" rx="13.8" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.2"></rect><g><rect x="9.5" y="10.5" width="17" height="22" rx="4.5" fill="none" stroke="#fff" stroke-width="2.4" opacity=".62"></rect><rect x="20" y="16" width="18.5" height="22.5" rx="4.8" fill="#fff"></rect><path d="M26.9 23.3v7.9l6.6-3.95z" fill="#c93bd0"></path></g></svg></em><u class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></u><b>Make it like this</b><span>Match the pace of a video you like</span></div>
+     </div>
+     <div class="s-streak"><div class="s-flame"><svg class="flame-mark" data-tier="1" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="c_R_0_o" x1=".35" y1="0" x2=".65" y2="1"><stop offset="0" stop-color="#c4a6ff"></stop><stop offset=".48" stop-color="#8552ff"></stop><stop offset="1" stop-color="#5a22d8"></stop></linearGradient><linearGradient id="c_R_0_m" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#ffd36a"></stop><stop offset="1" stop-color="#ff7a2e"></stop></linearGradient><linearGradient id="c_R_0_i" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#fff1a8"></stop></linearGradient></defs><g class="flame-embers" fill="#ff9a3d"><circle cx="51.5" cy="8" r="2"></circle><circle cx="13" cy="12.5" r="1.5"></circle></g><path class="flame-outer" fill="url(#c_R_0_o)" stroke="#5a22d8" stroke-opacity=".5" stroke-width="1.3" stroke-linejoin="round" d="M31 2.500C33 10 40.5 14.5 45 21.500c1.2-2.7 1.3-5.3.6-8C51.5 19 55 27.5 55 36.5 55 50.5 45 61.5 32 61.500S9 51 9 38.500c0-8 4-14 8.5-18 .1 4.5 1.5 7.8 4.3 9.500C21.5 19 24.5 9.5 31 2.500Z"></path><path class="flame-mid" fill="url(#c_R_0_m)" d="M32.5 23c2 7 11 11.5 11 21 0 8.3-5.1 15-11.5 15S20.5 52.5 20.5 45c0-4.5 2-8 4.5-10.5.4 3 1.7 4.8 3.4 5.300C28 33.5 29.3 28 32.5 23Z"></path><path class="flame-inner" fill="url(#c_R_0_i)" d="M32 41c3 4 6 6.5 6 10.5 0 3.9-2.7 6.8-6 6.800s-6-2.9-6-6.800c0-3.5 3-6.5 6-10.500Z"></path><path d="M15.5 40c-.3-6 1.5-10.5 4-13.5" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="2.6" stroke-linecap="round"></path><path d="M47.5 27.500c1.8 3 2.7 6.3 2.7 9.5" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"></path></svg></div><div><b>3-day streak</b><span>Keep it lit today</span></div><div class="s-days"><i class="on" style="--i:0"><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></u>M</i><i class="on" style="--i:1"><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></u>T</i><i class="on" style="--i:2"><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></u>W</i><i class="now" style="--i:3"><u></u>T</i><i class="" style="--i:4"><u></u>F</i><i class="" style="--i:5"><u></u>S</i><i class="" style="--i:6"><u></u>S</i></div></div>
+     <div class="s-tabs"><i class="on"><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></u>Home</i><i><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><path d="M8.12 8.12 12 12"></path><path d="M20 4 8.12 15.88"></path><circle cx="6" cy="18" r="3"></circle><path d="M14.8 14.8 20 20"></path></svg></u>Cuts</i><i class="cam"><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg></u>Camera</i><i><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg></u>Batch</i><i><u><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg></u>You</i></div>
+    </div>
+     <img class="art-img" src="assets/clip/hero-1600.webp" srcset="assets/clip/hero-900.webp 900w, assets/clip/hero-1600.webp 1600w" sizes="(max-width:720px) 100vw, 720px" alt="" width="1600" height="1429" fetchpriority="high" />
+     <span class="tag t1" style="--i:0"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/></svg></em>Pauses out</span>
+     <span class="tag t2" style="--i:1"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></em>Retakes gone</span>
+     <span class="tag t3" style="--i:2"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 14h4M14 14h3"/></svg></em>Captions in a tap</span>
+     <span class="tag t4" style="--i:3"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg></em>30 in one batch</span>
+     <span class="tag ready t5" style="--i:2"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.500 4.500L19 7"/></svg></em><span><b>Cut ready</b><small>0:55 → 0:22</small></span></span>
+   </div></div>
+  </div>
+ </div>
+</section>
 
-      <section class="section" id="how" aria-labelledby="how-title">
-        <div class="wrap">
-          <div class="head">
-            <p class="eyebrow">How it works</p>
-            <h2 id="how-title">Listen. Cut. Caption. <span class="accent">Export.</span></h2>
-          </div>
-          <div class="steps">
-            <article class="card step">
-              <span class="n">1</span>
-              <h3>Film, or add your takes.</h3>
-              <p>Record in the app, or add takes from Photos or Files.</p>
-              <figure class="phone"><img src="assets/app/camera.jpg" width="645" height="1398" alt="" loading="lazy" /></figure>
-            </article>
-            <article class="card step">
-              <span class="n">2</span>
-              <h3>Add 30 takes. Get 30 edits.</h3>
-              <p>One goal, one caption style. BatchShoot works through them one at a time, in the order you added them.</p>
-              <figure class="phone"><img src="assets/app/batch.jpg" width="645" height="1398" alt="" loading="lazy" /></figure>
-            </article>
-            <article class="card step">
-              <span class="n">3</span>
-              <h3>Watch it, fix it, export.</h3>
-              <p>Once your edit is ready, save the MP4 to Photos or share it. Paid plans also let you export a whole batch.</p>
-              <figure class="phone"><img src="assets/app/editor.jpg" width="645" height="1398" alt="" loading="lazy" /></figure>
-            </article>
-          </div>
-        </div>
-      </section>
+<section class="proof center" aria-label="At a glance">
+ <div class="wrap">
+  <p class="madefor" data-rise>Made for TikTok Shop, UGC and product creators<small>For iPhone, iOS 17 or later</small></p>
+  <div class="tiles">
+   <div class="tile" data-rise style="--i:0;--glow:rgba(242,64,60,.9);background-image:url(assets/clip/tile-30.webp)"><b>30</b><span>videos in one batch</span></div>
+   <div class="tile" data-rise style="--i:1;--glow:rgba(214,48,150,.9);background-image:url(assets/clip/tile-33.webp)"><b>33</b><span>seconds cut from a 0:55 take</span></div>
+   <div class="tile" data-rise style="--i:2;background-image:url(assets/clip/tile-3.webp)"><b>3</b><span>days free to try</span></div>
+  </div>
+ </div>
+</section>
 
-      <section class="section" id="features" aria-labelledby="features-title">
-        <div class="wrap">
-          <div class="head">
-            <p class="eyebrow">What it does</p>
-            <h2 id="features-title">It edits. <span class="accent">You stay in charge.</span></h2>
-          </div>
-          <div class="bento">
-            <article class="card feat wide shot">
-              <div>
-                <p class="kicker">See every cut</p>
-                <h3>Every cut, explained.</h3>
-                <p>Every edit says what it kept and what it left out. Lines are tagged when they look like a restart, filler or live-only chatter. Tap a sentence to cut it or bring it back, and Undo steps back.</p>
-                <p>Said a line twice? Choose which take to keep. Protect a moment so it is never cut, and nudge a cut by a tenth of a second.</p>
-              </div>
-              <figure class="phone"><img src="assets/app/lines.jpg" width="645" height="1398" alt="The Lines screen: each sentence marked kept or cut, with the reason." loading="lazy" /></figure>
-            </article>
-            <article class="card feat slim">
-              <p class="kicker">Check before you post</p>
-              <h3>Will this get flagged?</h3>
-              <p>Points at lines that often need a second look in product videos, says why, and how to reword them. It never removes a line by itself.</p>
-              <ul class="rows" aria-label="Examples">
-                <li>&ldquo;Results in 3 days.&rdquo; <em>Check</em></li>
-                <li>&ldquo;Use my code for 20% off.&rdquo; <em>Check</em></li>
-                <li>&ldquo;Link in bio!&rdquo; <em>Check</em></li>
-              </ul>
-              <p style="font-size:13.5px">BatchShoot&rsquo;s own word list. Not any platform&rsquo;s rules, and not legal advice.</p>
-            </article>
-            <article class="card feat">
-              <p class="kicker">Captions included</p>
-              <h3>Misheard? Fix it once.</h3>
-              <p>Captions start off. Turn them on to add your words to the video, choose a style, or fix a misheard product name across the recordings you select.</p>
-              <ul class="rows" aria-label="Example">
-                <li>glow sir um → Glow Serum <em class="ok">Applied</em></li>
-              </ul>
-            </article>
-            <article class="card feat">
-              <p class="kicker">Shoot day</p>
-              <h3>Did you say the lines?</h3>
-              <p>List the products you are filming and the lines every video must include. BatchShoot checks each recording against what was actually said. An optional teleprompter shows your lines while you record; it never appears in the video.</p>
-              <ul class="rows" aria-label="Example">
-                <li>Say the product name <em class="ok">Said</em></li>
-                <li>Say the price <em class="cut">Missing</em></li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
+<section id="clip" aria-labelledby="clip-title">
+ <div class="wrap">
+  <div class="center" data-rise><span class="eyebrow">Meet Clip</span><h2 id="clip-title">Your editor <span class="gloss">has a name.</span></h2><p class="lede">Clip makes your first cut, takes requests, and keeps your streak alive.</p></div>
+  <div class="meet-grid">
+   <article class="card" data-rise style="--i:0"><div class="meet-art"><span class="say a">Cut the pauses, add captions</span><span class="say b">Done. 0:55 is now 0:22.</span><span class="say c">Make the captions yellow</span><img class="who" src="assets/clip/scene-talk.webp" alt="Clip in a headset, listening" loading="lazy" /></div><h3>Talk to Clip</h3><p>Say the edit and Clip does it.</p></article>
+   <article class="card" data-rise style="--i:1"><div class="meet-art"><div class="pace" data-of="Theirs"><i style="--h:70;--i:0"></i><i style="--h:40;--i:1"></i><i style="--h:90;--i:2"></i><i style="--h:55;--i:3"></i><i style="--h:80;--i:4"></i></div><div class="pace two" data-of="Yours"><i style="--h:70;--i:0"></i><i style="--h:40;--i:1"></i><i style="--h:90;--i:2"></i><i style="--h:55;--i:3"></i><i style="--h:80;--i:4"></i></div><img class="who" src="assets/clip/scene-like.webp" alt="Clip comparing two strips of film" loading="lazy" /></div><h3>Make it like this</h3><p>Match the pace of a video you like.</p></article>
+   <article class="card" data-rise style="--i:2"><div class="meet-art"><div class="rankrow"><span style="--i:1"><svg class="flame-mark" data-tier="1" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="d_R_0_o" x1=".35" y1="0" x2=".65" y2="1"><stop offset="0" stop-color="#c4a6ff"></stop><stop offset=".48" stop-color="#8552ff"></stop><stop offset="1" stop-color="#5a22d8"></stop></linearGradient><linearGradient id="d_R_0_m" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#ffd36a"></stop><stop offset="1" stop-color="#ff7a2e"></stop></linearGradient><linearGradient id="d_R_0_i" x1=".5" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset="1" stop-color="#fff1a8"></stop></linearGradient></defs><g class="flame-embers" fill="#ff9a3d"><circle cx="51.5" cy="8" r="2"></circle><circle cx="13" cy="12.5" r="1.5"></circle></g><path class="flame-outer" fill="url(#d_R_0_o)" stroke="#5a22d8" stroke-opacity=".5" stroke-width="1.3" stroke-linejoin="round" d="M31 2.500C33 10 40.5 14.5 45 21.500c1.2-2.7 1.3-5.3.6-8C51.5 19 55 27.5 55 36.5 55 50.5 45 61.5 32 61.500S9 51 9 38.500c0-8 4-14 8.5-18 .1 4.5 1.5 7.8 4.3 9.500C21.5 19 24.5 9.5 31 2.500Z"></path><path class="flame-mid" fill="url(#d_R_0_m)" d="M32.5 23c2 7 11 11.5 11 21 0 8.3-5.1 15-11.5 15S20.5 52.5 20.5 45c0-4.5 2-8 4.5-10.5.4 3 1.7 4.8 3.4 5.300C28 33.5 29.3 28 32.5 23Z"></path><path class="flame-inner" fill="url(#d_R_0_i)" d="M32 41c3 4 6 6.5 6 10.5 0 3.9-2.7 6.8-6 6.800s-6-2.9-6-6.800c0-3.5 3-6.5 6-10.500Z"></path><path d="M15.5 40c-.3-6 1.5-10.5 4-13.5" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="2.6" stroke-linecap="round"></path><path d="M47.5 27.500c1.8 3 2.7 6.3 2.7 9.5" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"></path></svg>3-day streak</span><span style="--i:2"><svg class="emblem is-rank" viewBox="0 0 64 64" aria-hidden="true" style="--emblem-glow:#f08a4b"><defs><linearGradient id="e_R_0_r" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#ffe0c6"></stop><stop offset=".5" stop-color="#c8703c"></stop><stop offset="1" stop-color="#8c4520"></stop></linearGradient><linearGradient id="e_R_0_f" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffc79e"></stop><stop offset=".55" stop-color="#f08a4b"></stop><stop offset="1" stop-color="#d9672c"></stop></linearGradient><linearGradient id="e_R_0_s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"></stop><stop offset=".5" stop-color="#fff" stop-opacity=".7"></stop><stop offset="1" stop-color="#fff" stop-opacity="0"></stop></linearGradient><clipPath id="e_R_0_c"><path d="M32 3.5 56.5 11.5V31c0 14.2-9.6 24.3-24.5 29.5C17.1 55.3 7.5 45.2 7.5 31V11.500Z" transform="translate(32 32) scale(.83) translate(-32 -32)"></path></clipPath></defs><path d="M32 3.5 56.5 11.5V31c0 14.2-9.6 24.3-24.5 29.5C17.1 55.3 7.5 45.2 7.5 31V11.500Z" fill="url(#e_R_0_r)"></path><path d="M32 3.5 56.5 11.5V31c0 14.2-9.6 24.3-24.5 29.5C17.1 55.3 7.5 45.2 7.5 31V11.500Z" transform="translate(32 32) scale(.83) translate(-32 -32)" fill="url(#e_R_0_f)"></path><g clip-path="url(#e_R_0_c)"><ellipse cx="32" cy="9" rx="36" ry="21" fill="#fff" opacity=".3"></ellipse><g transform="rotate(20 32 32)"><rect class="emblem-sweep" x="-30" y="-8" width="20" height="80" fill="url(#e_R_0_s)"></rect></g></g><path d="M32 3.5 56.5 11.5V31c0 14.2-9.6 24.3-24.5 29.5C17.1 55.3 7.5 45.2 7.5 31V11.500Z" transform="translate(32 32) scale(.83) translate(-32 -32)" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"></path><g transform="translate(20 20)" fill="#fff" class="emblem-glyph"><rect x="11" y="10.5" width="2" height="10.5" rx="1"></rect><path d="M12 14C7.2 14 4 10.8 4 6c4.8 0 8 3.2 8 8Z"></path><path d="M12 11.500c0-4.4 3-7.3 7.5-7.3 0 4.4-3 7.3-7.5 7.300Z"></path></g></svg>Rookie</span></div><img class="who" src="assets/clip/scene-streak.webp" alt="Clip lifting a trophy" loading="lazy" /></div><h3>Streaks and ranks</h3><p>Post daily. Keep it lit. Climb.</p></article>
+  </div>
+ </div>
+</section>
 
-      <section class="section" aria-labelledby="phone-title">
-        <div class="wrap">
-          <div class="band">
-            <p class="eyebrow">No upload needed</p>
-            <h2 id="phone-title">Your takes are edited <span class="accent">on your phone.</span></h2>
-            <div class="band-grid">
-              <div style="display:grid;gap:14px">
-                <p>BatchShoot listens, cuts, captions and exports on your iPhone, so there is no upload to stall and no server queue to wait in. Speech is processed on the device; some builds need internet once to install English language assets.</p>
-                <p>Optional features that send your text, pictures or recordings ask first; the <a href="privacy.html">privacy policy</a> lists them.</p>
-              </div>
-              <ul class="ticks">
-                <li><a href="plans.html">Monthly and annual plans</a></li>
-                <li>No ads and no advertising tracking</li>
-                <li>It never makes footage: everything in your export is something you filmed</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+<section class="band" aria-hidden="true">
+ <div class="band-in">
+  <span><img src="assets/clip/tip.webp" alt="" loading="lazy" />Let&rsquo;s go viral</span><span>Film today. Post today.</span><span>Let&rsquo;s get this money</span><span><img src="assets/clip/cheer.webp" alt="" loading="lazy" />Money maker</span><span>Rinse and repeat</span><span>Keep it lit</span>
+  <span><img src="assets/clip/tip.webp" alt="" loading="lazy" />Let&rsquo;s go viral</span><span>Film today. Post today.</span><span>Let&rsquo;s get this money</span><span><img src="assets/clip/cheer.webp" alt="" loading="lazy" />Money maker</span><span>Rinse and repeat</span><span>Keep it lit</span>
+ </div>
+</section>
 
-      <section class="section" aria-labelledby="more-title">
-        <div class="wrap">
-          <div class="head">
-            <p class="eyebrow">The details</p>
-            <h2 id="more-title">Also in the app. <span class="accent">And its limits.</span></h2>
-          </div>
-          <div class="lists">
-            <div class="card list">
-              <h3>Also in the app</h3>
-              <ul>
-                <li>Five goals: tighten a take, a product demo, a buyer question answer, a short pitch, or captions with nothing cut</li>
-                <li>Hook text at the top, variants with a different hook line each, and music you pick under your voice</li>
-                <li>Zoom on cuts and a mirrored picture</li>
-                <li>If one recording fails, the rest keep going, and the failed one tells you why</li>
-                <li>A batch report that lists every recording and its export</li>
-              </ul>
-            </div>
-            <div class="card list">
-              <h3>Good to know</h3>
-              <ul>
-                <li>English speech only</li>
-                <li>Each recording can be up to 3 minutes, 300 MB and 1080p. Each export can be up to 1 minute.</li>
-                <li>Keep BatchShoot open while it listens and exports. The screen stays on while a batch runs; iOS may pause the batch if you switch apps.</li>
-                <li>Review the first cut to make sure the product close-ups you want are still in the edit.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+<section id="how" aria-labelledby="how-title">
+ <div class="wrap">
+  <div class="how-grid">
+   <div data-rise>
+    <span class="eyebrow">How it works</span>
+    <h2 id="how-title">Same take. <span class="gloss">33 seconds shorter.</span></h2>
+    <p class="lede">The pauses, restarts and filler come out. What you meant to say stays in.</p>
+    <div class="times"><span>0:55</span><small>as filmed</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span class="to">0:22</span><small>first cut</small></div>
+    <ol class="steps">
+     <li><span><b>Film it.</b> In the app, or bring takes from Photos.</span></li>
+     <li><span><b>Clip cuts it.</b> Pauses, restarts and filler come out.</span></li>
+     <li><span><b>Post it.</b> Add captions if you like, then save or share.</span></li>
+    </ol>
+   </div>
+   <div data-rise style="--i:1">
+    <div class="clips">
+     <figure class="clip-card"><figcaption><b>Before</b><small>As filmed</small></figcaption><div class="frame"><video src="assets/app/raw.mp4" poster="assets/app/raw.jpg" muted playsinline preload="metadata" aria-label="The take as it was filmed, 55 seconds long"></video><span class="len">0:55</span><span class="prog" aria-hidden="true"><i></i><u></u></span></div></figure>
+     <figure class="clip-card after"><figcaption><b>After</b><small>Cut by BatchShoot AI</small></figcaption><div class="frame"><video src="assets/app/cut.mp4" poster="assets/app/cut.jpg" muted playsinline preload="metadata" aria-label="The same take after BatchShoot AI cut it, 22 seconds long"></video><span class="len">0:22</span><span class="donechip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Done</span><button type="button" class="snd" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9.500 5 5m0-5-5 5"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></svg></button><span class="prog" aria-hidden="true"><i></i></span></div></figure>
+    </div>
+    <p class="clipnote">One take, both started together. Tap to pause.</p>
+   </div>
+  </div>
+ </div>
+</section>
 
-      <section class="section" id="questions" aria-labelledby="questions-title">
-        <div class="wrap faq-grid">
-          <div class="head">
-            <p class="eyebrow">Questions</p>
-            <h2 id="questions-title">Asked <span class="accent">before you join.</span></h2>
-          </div>
-          <div class="faq">
-            <!-- BETA-COPY -->
-            <details><summary>Is BatchShoot on the App Store?</summary><p>Not yet. It is in beta through TestFlight, Apple&rsquo;s app for trying new apps before they reach the App Store. Email us and we&rsquo;ll send you an invite.</p></details>
-            <details><summary>Which iPhones does it work on?</summary><p>iPhone on iOS 17 or later.</p></details>
-            <details><summary>Are my videos uploaded?</summary><p>No upload is needed. BatchShoot listens, cuts, captions and exports on your iPhone. Optional features that send your text, pictures or recordings ask first; the <a href="privacy.html">privacy policy</a> lists them.</p></details>
-            <details><summary>How long can a take be?</summary><p>Each recording can be up to 3 minutes, 300 MB and 1080p, and each export can be up to 1 minute. A batch holds up to 30 recordings, 1 GB in total.</p></details>
-            <details><summary>Which languages does it understand?</summary><p>English speech only.</p></details>
-            <details><summary>Do I need an account?</summary><p>Sign in and choose or restore a subscription to edit. Apple shows your price and any eligible trial before you confirm.</p></details>
-            <details><summary>What counts as an edit?</summary><p>One finished first cut uses one edit. Revising it or exporting it again uses no additional edits. <a href="plans.html">Compare plans</a> or <a href="support.html#plans">restore a purchase</a>.</p></details>
-            <details><summary>Does it make footage for me?</summary><p>No. BatchShoot edits by what was said. It never makes footage: everything in your export is something you filmed.</p></details>
-            <details><summary>Can I undo what it cut?</summary><p>Yes. Every edit says what it kept and what it left out. Tap a sentence to cut it or bring it back, and Undo steps back. The batch export waits until you have watched each edit through.</p></details>
-          </div>
-        </div>
-      </section>
+<section id="does" aria-label="What Clip does for you">
+ <div class="wrap">
+  <div class="panels">
+   <article class="panel p1" data-rise style="--i:0"><h3>Pauses, restarts and filler: cut</h3>
+    <div class="mini m-cut" aria-hidden="true"><h4 class="swap"><span>Making your cut…</span><span>Your cut is ready</span></h4>
+     <div class="meter"><u></u><b></b><span class="done"><i>✓</i><span><s>0:55</s> → 0:22</span></span></div>
+     <div class="line">This hoodie is super soft.</div>
+     <div class="line cut c1">Um, wait, let me start over.</div>
+     <div class="line">It runs true to size.</div>
+     <div class="line cut c2">So, yeah… um…</div>
+     <div class="line">Link is right below.</div>
+    </div></article>
+   <article class="panel p2" data-rise style="--i:1"><h3>30 videos in one go</h3>
+    <div class="mini m-batch" aria-hidden="true"><h4>Batch</h4><span class="count"><b>Up next · 4</b><b>1 of 4</b><b>2 of 4</b><b>3 of 4</b><b>All 4 ready</b></span>
+     <div class="row r0"><em></em><div>Hoodie, take 1<u></u></div><i>✓</i></div>
+     <div class="row r1"><em></em><div>Serum demo<u></u></div><i>✓</i></div>
+     <div class="row r2"><em></em><div>Morning routine<u></u></div><i>✓</i></div>
+     <div class="row r3"><em></em><div>Unboxing<u></u></div><i>✓</i></div>
+     <div class="note"><img src="assets/clip/mark-256.webp" alt="" width="30" height="30" loading="lazy" /><span><b>BatchShoot AI</b>Your 4 cuts are ready.</span></div>
+    </div></article>
+   <article class="panel p3" data-rise style="--i:2"><h3>Captions, one tap away</h3>
+    <div class="mini m-cap" aria-hidden="true"><h4>Captions<span class="tog"><i></i></span></h4>
+     <div class="shot"><img src="assets/clip/hello.webp" alt="" loading="lazy" /><div class="cap"><b style="--i:0">It&rsquo;s</b> <b style="--i:1">perfectly</b> <b class="hot" style="--i:2">soft</b></div></div>
+     <div class="looks"><span class="l1">Bold</span><span class="l2">Boxed</span><span class="l3">Yellow</span></div>
+    </div></article>
+  </div>
+ </div>
+</section>
 
-      <section class="section" id="beta" aria-labelledby="beta-title">
-        <div class="wrap">
-          <div class="card join">
-            <p class="eyebrow">iPhone beta</p>
-            <h2 id="beta-title">Join the <span class="accent">iPhone beta.</span></h2>
-            <!-- BETA-COPY -->
-            <p class="lead">BatchShoot is in beta through TestFlight, Apple&rsquo;s app for trying new apps before they reach the App Store. Email us and we&rsquo;ll send you an invite.</p>
-            <a class="btn" href="mailto:contact@universalaillc.com?subject=BatchShoot%20iPhone%20beta&amp;body=I%27d%20like%20to%20try%20the%20BatchShoot%20iPhone%20beta.%0A%0AWhat%20I%20film%20(for%20example%20TikTok%20Shop%2C%20Amazon%2C%20UGC%20for%20brands)%3A%20%0A">Email to join the beta</a>
-            <p class="note" style="margin:0">Opens your email app, addressed to contact@universalaillc.com.</p>
-            <ul class="chips">
-              <li>iPhone on iOS 17 or later</li>
-              <li>English speech only</li>
-              <li>Up to 30 recordings per batch, each up to 3 minutes</li>
-              <li>Not on the App Store yet</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </main>
+<!-- creators:start -->
+<!-- creators:end -->
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>© 2026 BatchShoot AI</p>
-        <a href="plans.html">Plans</a>
-        <a href="support.html">Support</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms of Use</a>
-        <nav class="socials" aria-label="Social media">
-          <a href="https://www.instagram.com/batchshoot/" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
-          <a href="https://www.tiktok.com/@batchshoot" target="_blank" rel="me noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
-          <a href="https://www.threads.com/@batchshoot" target="_blank" rel="me noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
-          <a href="https://www.facebook.com/batchshoot" target="_blank" rel="me noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
-          <a href="https://x.com/batchshoot" target="_blank" rel="me noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-          <a href="https://www.linkedin.com/company/batchshoot" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-        </nav>
-      </div>
-    </footer>
-  </body>
+<section id="features" aria-labelledby="features-title">
+ <div class="wrap">
+  <div class="center" data-rise><span class="eyebrow">Features</span><h2 id="features-title">It edits. <span class="gloss">You post.</span></h2></div>
+  <div class="tools">
+   <article class="card tool big" data-rise style="--i:0"><img src="assets/clip/scene-batch.webp" alt="Clip sitting on a tall stack of videos" loading="lazy" /><div><h3>Batch</h3><p>Add up to 30 takes. Get 30 cuts back.</p></div></article>
+   <article class="card tool" data-rise style="--i:1"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/></svg></em><h3>Automatic cuts</h3><p>Your first cut, made for you. Pauses, restarts and filler come out.</p></article>
+   <article class="card tool" data-rise style="--i:2"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M7 14h4M14 14h3M7 10h10"/></svg></em><h3>Captions</h3><p>One tap turns your words into captions, styled and timed.</p></article>
+   <article class="card tool" data-rise style="--i:1"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h3"/></svg></em><h3>Talk to Clip</h3><p>Say what you want changed. Clip changes it.</p></article>
+   <article class="card tool" data-rise style="--i:2"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="3"/><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M13 12.5v4l3.4-2z" fill="currentColor"/></svg></em><h3>Make it like this</h3><p>Pick a video you like. Your edit takes its pace.</p></article>
+   <article class="card tool" data-rise style="--i:0"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8.5" cy="8" r="3.5"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 20c0-3.3 2.7-6 6-6s6 2.700 6 6M15 14.200c3.200-.5 6.500 1.800 6.500 5.300"/></svg></em><h3>Clones</h3><p>Film both sides of a conversation yourself.</p></article>
+   <article class="card tool" data-rise style="--i:1"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.500l5-3v9l-5-3"/></svg></em><h3>Camera built in</h3><p>Film in the app and the cut starts when you stop.</p></article>
+   <article class="card tool" data-rise style="--i:2"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.500c0 4.300-2.900 7.700-7 9.500-4.100-1.800-7-5.200-7-9.500V6z"/><path d="M8.800 12.200l2.300 2.300 4.200-4.600"/></svg></em><h3>No watermark</h3><p>Your video, with no BatchShoot mark on it. Up to 4K if you filmed it that way.</p></article>
+   <article class="card tool" data-rise style="--i:3"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></em><h3>Save and share</h3><p>Save the finished video to Photos, or share it.</p></article>
+   <article class="card tool full" data-rise style="--i:1"><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.200"/><circle cx="10" cy="17" r="2.200"/></svg></em><div><h3>A real editor underneath</h3><p>Trim, split, add text and sound by hand. Every cut is yours to change.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section id="plans" aria-labelledby="plans-title">
+ <div class="wrap">
+  <div class="center" data-rise><span class="eyebrow">Plans</span><h2 id="plans-title">Try it free. <span class="gloss">Then pick your pace.</span></h2></div>
+  <div class="plans-card" data-rise>
+   <div class="plans-grid">
+    <div>
+     <p class="ask" id="ask">How much do you post?</p>
+     <div class="seg" role="group" aria-labelledby="ask">
+      <button type="button" data-pick="creator" aria-pressed="false">My own feed</button>
+      <button type="button" data-pick="pro" aria-pressed="true">Posting daily</button>
+      <button type="button" data-pick="studio" aria-pressed="false">Several accounts</button>
+     </div>
+     <div class="bill" role="group" aria-label="Billing period">
+      <button type="button" data-bill="month" aria-pressed="true">Monthly</button><button type="button" data-bill="year" aria-pressed="false">Yearly<small>Save 33%</small></button>
+     </div>
+     <button type="button" class="plan" data-plan="creator" data-month="$19.99" data-year="$159.99" data-edits="150 automatic cuts a month" aria-pressed="false"><span class="dot"></span><span class="name"><b>Creator</b><span>150 cuts a month</span></span><span class="price"><span data-price>$19.99</span><small data-per> / month</small></span></button>
+     <button type="button" class="plan" data-plan="pro" data-month="$49.99" data-year="$399.99" data-edits="450 automatic cuts a month" aria-pressed="true"><span class="best">FOR DAILY POSTING</span><span class="dot"></span><span class="name"><b>Pro</b><span>450 cuts a month</span></span><span class="price"><span data-price>$49.99</span><small data-per> / month</small></span></button>
+     <button type="button" class="plan" data-plan="studio" data-month="$89.99" data-year="$719.99" data-edits="Unlimited automatic cuts" aria-pressed="false"><span class="dot"></span><span class="name"><b>Studio</b><span>Unlimited cuts</span></span><span class="price"><span data-price>$89.99</span><small data-per> / month</small></span></button>
+    </div>
+    <div class="gets">
+     <h3><b data-name>Pro</b> includes</h3>
+     <ul>
+      <li data-edits-line>450 automatic cuts a month</li>
+      <li>Every feature on every plan: batches of 30, captions, the camera and the editor</li>
+      <li>No watermark on your videos</li>
+      <li>Only the first cut of a video counts. Revise and export as often as you like.</li>
+     </ul>
+     <a class="btn btn-ink" href="https://apps.apple.com/app/apple-store/id6823840814?pt=128096369&amp;ct=website&amp;mt=8">Try for free<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     <p class="due"><span><b>days free</b> for eligible new subscribers</span></p>
+     <p class="small">U.S. prices in USD. Subscriptions renew automatically unless canceled. Apple shows your price and trial before you confirm. <a href="plans.html">Compare plans</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-title">
+ <div class="wrap">
+  <div class="center" data-rise><span class="eyebrow">Questions</span><h2 id="faq-title">Asked <span class="gloss">before you try it.</span></h2></div>
+  <div class="faq" data-rise>
+   <details><summary>Is it free to try?</summary><p>Eligible new subscribers can try three days free. Apple shows your price and any trial before you confirm.</p></details>
+   <details><summary>Which plan should I pick?</summary><p>Creator has 150 cuts a month, for your own feed. Pro has 450, for posting daily. Studio is unlimited, for several accounts. <a href="plans.html">Compare plans</a>.</p></details>
+   <details><summary>How do I cancel?</summary><p>On your iPhone, open Settings, tap your name, then Subscriptions. Choose BatchShoot AI and tap Cancel. Your plan keeps working until the end of the time you paid for. On a trial, cancel at least a day before it ends so you are not charged.</p></details>
+   <details><summary>What uses one of my cuts?</summary><p>The first cut of a video uses one of your cuts. Revising it or exporting it again uses none.</p></details>
+   <details><summary>Can I undo a cut?</summary><p>Yes. Open the video in the editor and put back any line you want to keep. Your original recording stays as you filmed it.</p></details>
+   <details class="more"><summary>Where do I get BatchShoot AI?</summary><p>On the App Store, for iPhone. Tap Try for free.</p></details>
+   <details class="more"><summary>Are captions included?</summary><p>Yes, on every plan. They start off; turn them on in the editor, or ask Clip.</p></details>
+   <details class="more"><summary>Which iPhones does it work on?</summary><p>iPhone on iOS 17 or later.</p></details>
+   <details class="more"><summary>Is it on Android or iPad?</summary><p>Not yet. BatchShoot AI is made for iPhone.</p></details>
+   <details class="more"><summary>Are my videos uploaded?</summary><p>No upload is needed. BatchShoot listens, cuts, captions and exports on your iPhone. Optional features that send your text, pictures or recordings ask first; the <a href="privacy.html">privacy policy</a> lists them.</p></details>
+   <details class="more"><summary>Is there a watermark?</summary><p>No. Your video saves in 1080p, or in 2K or 4K if you filmed it that way, with no BatchShoot mark on it.</p></details>
+   <details class="more"><summary>How long can a take be?</summary><p>Up to 15 minutes and 1 GB where Apple&rsquo;s on-device speech is available, otherwise up to 3 minutes and 300 MB. A finished video can be up to 5 minutes. A batch holds up to 30 recordings. <a href="support.html">All the limits</a>.</p></details>
+   <details class="more"><summary>Which languages does it understand?</summary><p>English. Spanish too, on iOS 26 or later.</p></details>
+   <details class="more"><summary>Do I need an account?</summary><p>Sign in and choose or restore a subscription to edit. Apple shows your price and any eligible trial before you confirm.</p></details>
+   <details class="more"><summary>Does it make footage for me?</summary><p>No. BatchShoot edits by what was said. Everything in your export is something you filmed.</p></details>
+  </div>
+  <button type="button" class="seeall">See all 15 questions</button>
+  <p class="center" style="margin-top:22px;color:var(--mute);font-size:15px">Still have a question? <a href="support.html" style="color:var(--violet);font-weight:650;text-decoration:underline;text-underline-offset:3px">Get help</a></p>
+ </div>
+</section>
+
+<section class="end on-sky" id="get" aria-labelledby="end-title">
+ <div class="rays" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="end-clip" data-rise><div class="poses float" data-poses data-every="2600" style="width:100%;height:100%"><img class="on" src="assets/clip/cheer.webp" alt="Clip cheering" loading="lazy" /><img src="assets/clip/scene-streak.webp" alt="" loading="lazy" /><img src="assets/clip/tip.webp" alt="" loading="lazy" /></div></div>
+  <h2 id="end-title" data-rise>Film today.<br /><i class="gloss">Post today.</i></h2>
+  <p class="lede" data-rise style="--i:1">You film. Clip cuts the pauses, restarts and filler. You post.</p>
+  <div class="cta-row" data-rise style="--i:2"><a class="btn btn-white" href="https://apps.apple.com/app/apple-store/id6823840814?pt=128096369&amp;ct=website&amp;mt=8">Try for free<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div><span class="scan" role="img" aria-label="Scan this code with your iPhone to open BatchShoot AI on the App Store"><svg viewBox="-2 -2 41 41" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="41" height="41" fill="#fff"/><path stroke="#1c1522" transform="translate(0,.5)" d="M0,0h7M8,0h2M12,0h1M15,0h2M18,0h7M27,0h2M30,0h7M0,1h1M6,1h1M8,1h1M11,1h1M20,1h1M23,1h2M26,1h1M28,1h1M30,1h1M36,1h1M0,2h1M2,2h3M6,2h1M9,2h3M13,2h3M18,2h1M22,2h4M28,2h1M30,2h1M32,2h3M36,2h1M0,3h1M2,3h3M6,3h1M8,3h1M11,3h2M15,3h3M20,3h1M22,3h1M25,3h4M30,3h1M32,3h3M36,3h1M0,4h1M2,4h3M6,4h1M15,4h1M17,4h3M22,4h1M24,4h1M26,4h3M30,4h1M32,4h3M36,4h1M0,5h1M6,5h1M9,5h2M17,5h5M24,5h2M28,5h1M30,5h1M36,5h1M0,6h7M8,6h1M10,6h1M12,6h1M14,6h1M16,6h1M18,6h1M20,6h1M22,6h1M24,6h1M26,6h1M28,6h1M30,6h7M8,7h1M12,7h5M21,7h1M23,7h1M0,8h1M2,8h2M5,8h3M9,8h1M12,8h1M14,8h3M18,8h1M22,8h1M25,8h2M30,8h1M33,8h1M35,8h2M0,9h1M3,9h3M7,9h1M9,9h1M11,9h2M14,9h3M19,9h8M28,9h1M30,9h2M33,9h1M35,9h1M1,10h2M4,10h1M6,10h3M11,10h1M14,10h2M17,10h4M23,10h1M28,10h2M31,10h1M0,11h1M8,11h2M11,11h3M15,11h1M20,11h1M22,11h4M28,11h2M34,11h1M0,12h1M6,12h3M11,12h1M16,12h2M24,12h7M32,12h2M35,12h2M0,13h4M8,13h4M13,13h1M17,13h1M19,13h2M24,13h1M26,13h3M30,13h4M35,13h2M3,14h6M12,14h1M14,14h1M16,14h6M24,14h1M32,14h1M34,14h2M0,15h1M2,15h1M10,15h2M15,15h2M20,15h4M27,15h1M29,15h1M31,15h2M2,16h2M6,16h1M9,16h2M12,16h3M16,16h3M22,16h1M24,16h2M30,16h1M32,16h5M1,17h1M4,17h2M7,17h1M9,17h2M13,17h1M16,17h2M19,17h1M21,17h2M24,17h2M28,17h2M31,17h1M33,17h4M1,18h1M5,18h2M9,18h1M14,18h4M22,18h1M24,18h1M26,18h1M28,18h1M30,18h3M35,18h2M1,19h3M5,19h1M11,19h2M17,19h3M22,19h1M24,19h1M29,19h1M31,19h2M35,19h1M0,20h1M2,20h1M4,20h1M6,20h4M12,20h3M16,20h4M21,20h1M28,20h2M31,20h4M36,20h1M0,21h1M2,21h4M7,21h1M10,21h1M12,21h2M16,21h1M19,21h3M23,21h2M28,21h2M33,21h1M2,22h2M5,22h2M9,22h1M14,22h1M16,22h1M20,22h6M29,22h1M31,22h1M35,22h2M0,23h2M5,23h1M7,23h1M9,23h4M14,23h1M16,23h5M22,23h1M24,23h2M27,23h1M29,23h1M32,23h3M36,23h1M0,24h1M3,24h1M6,24h1M10,24h1M19,24h5M25,24h1M30,24h3M34,24h1M1,25h2M5,25h1M8,25h2M11,25h1M13,25h1M16,25h5M22,25h1M24,25h2M29,25h1M31,25h1M33,25h1M35,25h2M1,26h1M5,26h2M8,26h1M10,26h2M13,26h1M15,26h3M19,26h1M22,26h1M24,26h1M26,26h1M28,26h1M32,26h1M34,26h2M0,27h1M2,27h1M5,27h1M7,27h3M13,27h2M16,27h1M18,27h6M27,27h1M30,27h1M35,27h2M3,28h1M5,28h2M9,28h1M12,28h2M15,28h1M18,28h1M20,28h4M25,28h1M27,28h6M35,28h2M8,29h1M10,29h1M12,29h1M14,29h2M20,29h1M23,29h3M28,29h1M32,29h1M34,29h1M36,29h1M0,30h7M8,30h1M10,30h1M12,30h1M14,30h5M25,30h2M28,30h1M30,30h1M32,30h1M34,30h1M36,30h1M0,31h1M6,31h1M8,31h1M10,31h2M13,31h1M15,31h2M18,31h1M20,31h2M24,31h1M28,31h1M32,31h1M35,31h1M0,32h1M2,32h3M6,32h1M12,32h5M19,32h2M23,32h4M28,32h6M0,33h1M2,33h3M6,33h1M8,33h1M11,33h1M15,33h1M18,33h2M21,33h2M28,33h3M32,33h2M0,34h1M2,34h3M6,34h1M8,34h1M10,34h1M13,34h2M17,34h2M24,34h3M30,34h1M32,34h1M35,34h1M0,35h1M6,35h1M9,35h3M14,35h1M16,35h1M18,35h1M20,35h1M22,35h2M25,35h2M28,35h1M31,35h4M0,36h7M8,36h1M13,36h1M15,36h1M17,36h2M20,36h1M22,36h1M24,36h3M32,36h2M35,36h2"/></svg><span><b>On a computer?</b>Scan with your iPhone.</span></span></div>
+  <p class="fine">On the App Store · Three days free for eligible new subscribers · iOS 17 or later</p>
+  <footer>
+   <div class="foot">
+    <div><a class="brand" href="./"><img src="assets/clip/mark-256.webp" alt="" width="40" height="40" loading="lazy" /><span class="wm">BatchShoot AI</span></a><p>The video editor that cuts the pauses, restarts and filler for you.</p></div>
+    <div><h3>Product</h3><a href="#how">How it works</a><a href="#features">Features</a><a href="plans.html">Plans</a><a href="https://apps.apple.com/app/apple-store/id6823840814?pt=128096369&amp;ct=website&amp;mt=8">Try for free</a></div>
+    <div><h3>Help</h3><a href="support.html">Support</a><a href="mailto:contact+support@universalaillc.com">Contact us</a><a href="account.html">My plan and cuts</a></div>
+    <div><h3>Follow</h3><a href="https://www.tiktok.com/@batchshoot" rel="noopener">TikTok</a><a href="https://www.instagram.com/batchshoot/" rel="noopener">Instagram</a><a href="https://x.com/batchshoot" rel="noopener">X</a></div>
+   </div>
+   <p class="legal">© 2026 Universal AI LLC · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy</a></p>
+  </footer>
+ </div>
+</section>
+</main>
+<a class="mcta" href="https://apps.apple.com/app/apple-store/id6823840814?pt=128096369&amp;ct=website&amp;mt=8" aria-label="Try BatchShoot AI for free on the App Store"><img src="assets/clip/mark-96.png" alt="" width="36" height="36" loading="lazy" /><span><b>BatchShoot AI</b><small>3 days free to try</small></span><i>Try for free</i></a>
+
+<script>
+(function(){
+ var d=document,root=d.documentElement,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ root.classList.add('js');
+ // Sections settle in as they come into view.
+ var rise=[].slice.call(d.querySelectorAll('[data-rise]'));
+ if('IntersectionObserver' in window&&!calm){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);var n=e.target.querySelector('[data-count]');if(n)count(n)}})},{threshold:.16,rootMargin:'0px 0px -6% 0px'});rise.forEach(function(el){io.observe(el)})}
+ else rise.forEach(function(el){el.classList.add('in')});
+ // Numbers on the tiles count up once.
+ function count(el){var to=+el.getAttribute('data-count'),t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0)}
+ // Clip changes pose.
+ [].forEach.call(d.querySelectorAll('[data-poses]'),function(box){var imgs=box.querySelectorAll('img'),i=0;if(calm||imgs.length<2)return;setInterval(function(){imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on')},+box.getAttribute('data-every')||3500)});
+ // The bubble on the phone says a new line each time it pops.
+ var bub=d.querySelector('.s-bubble');if(bub&&!calm){var lines=bub.getAttribute('data-lines').split('|'),b=0;bub.addEventListener('animationiteration',function(){b=(b+1)%lines.length;bub.textContent=lines[b]})}
+ // The phone and the things round it lean toward the pointer.
+ var stage=d.querySelector('.stage');
+ if(stage&&!calm&&matchMedia('(pointer:fine)').matches){d.querySelector('.hero').addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect();stage.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));stage.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))})}
+ // Cards catch a light where the pointer is.
+ [].forEach.call(d.querySelectorAll('.card'),function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+ // Reading line at the top, and the pill that marks the section on screen.
+ var links=[].slice.call(d.querySelectorAll('.links a')),ind=d.querySelector('.links .ind'),secs=links.map(function(a){return d.querySelector(a.getAttribute('href'))});
+ function mark(){var h=d.documentElement,max=h.scrollHeight-innerHeight;root.style.setProperty('--read',max>0?(scrollY/max).toFixed(4):0);
+  var on=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*.45)on=i});
+  links.forEach(function(a,i){a.classList.toggle('on',i===on)});
+  if(on<0){ind.style.opacity=0}else{var a=links[on];ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform='translateX('+a.offsetLeft+'px)'}}
+ // Creator videos play silently while on screen; a tap gives one of them sound, another tap takes it away.
+ var reels=[].slice.call(d.querySelectorAll('.reel'));
+ function hush(b){b.classList.remove('loud');b.setAttribute('aria-pressed','false');b.querySelector('video').muted=true}
+ function roll(v){var r=v.play();if(r&&r.catch)r.catch(function(){})}
+ reels.forEach(function(b){var v=b.querySelector('video');b.addEventListener('click',function(){var loud=b.classList.contains('loud');reels.forEach(hush);if(!loud){b.classList.add('loud');b.setAttribute('aria-pressed','true');v.muted=false;v.currentTime=0;roll(v)}else if(calm)v.pause()})});
+ if(reels.length&&'IntersectionObserver' in window){var seen=new IntersectionObserver(function(es){es.forEach(function(e){var b=e.target,v=b.querySelector('video');if(e.isIntersecting){if(!calm)roll(v)}else{hush(b);v.pause()}})},{threshold:.35});reels.forEach(function(b){seen.observe(b)})}
+ // Before and after: one take, both clips started together. The cut ends first and waits, marked Done, until the take as
+ // filmed runs out; then both start again. A tap pauses or plays both. The speaker gives the cut its sound.
+ var pair=[].slice.call(d.querySelectorAll('.frame video'));
+ if(pair.length===2){(function(){
+  var rawV=pair[0],cutV=pair[1],card=cutV.parentNode.parentNode,snd=d.querySelector('.snd'),held=calm;
+  function both(go){pair.forEach(function(v){if(!go)v.pause();else if(!v.ended)roll(v)})}
+  function again(){card.classList.remove('done');pair.forEach(function(v){v.currentTime=0;v.parentNode.style.setProperty('--p',0)});both(true)}
+  function quiet(){cutV.muted=true;snd.setAttribute('aria-pressed','false')}
+  pair.forEach(function(v){
+   v.addEventListener('timeupdate',function(){if(v.duration)v.parentNode.style.setProperty('--p',(v.currentTime/v.duration).toFixed(4))});
+   v.parentNode.addEventListener('click',function(){if(rawV.ended){held=false;again()}else{var go=rawV.paused;held=!go;both(go)}});
+  });
+  cutV.addEventListener('ended',function(){card.classList.add('done')});
+  rawV.addEventListener('ended',function(){if(calm)held=true;else if(!held)again()});
+  snd.addEventListener('click',function(e){e.stopPropagation();if(!cutV.muted){quiet();return}cutV.muted=false;snd.setAttribute('aria-pressed','true');held=false;if(cutV.ended||rawV.ended)again();else both(true)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!held)both(true)}else{both(false);quiet()}})},{threshold:.4}).observe(d.querySelector('.clips'));
+  else if(!held)both(true);
+ })()}
+ // Number tiles lean toward the pointer.
+ if(!calm&&matchMedia('(pointer:fine)').matches)[].forEach.call(d.querySelectorAll('.tile'),function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*14).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-(e.clientY-r.top)/r.height)*12).toFixed(2)+'deg')});c.addEventListener('pointerleave',function(){c.style.removeProperty('--rx');c.style.removeProperty('--ry')})});
+ // The band of sayings speeds up and leans with the scroll, then settles.
+ var bandIn=d.querySelector('.band-in'),bandRun=null,lastY=scrollY,vel=0,flowing=false;
+ function flow(){var y=scrollY;vel+=((y-lastY)-vel)*.2;lastY=y;if(Math.abs(vel)<.06)vel=0;
+  if(!bandRun&&bandIn.getAnimations)bandRun=bandIn.getAnimations()[0];
+  if(bandRun)bandRun.playbackRate=1+Math.min(7,Math.abs(vel)/4);
+  bandIn.style.setProperty('--sk',Math.max(-9,Math.min(9,vel*-.22)).toFixed(2)+'deg');
+  if(vel!==0)requestAnimationFrame(flow);else flowing=false}
+ function kick(){if(bandIn&&!calm&&!flowing){flowing=true;requestAnimationFrame(flow)}}
+ // On a phone the button to try it shows once the opening has gone by, and steps aside at the closing one.
+ var mcta=d.querySelector('.mcta'),heroS=d.querySelector('.hero'),endS=d.querySelector('.end');
+ function reach(){if(mcta)mcta.classList.toggle('show',heroS.getBoundingClientRect().bottom<innerHeight*.3&&endS.getBoundingClientRect().top>innerHeight*.8)}
+ // Sections that are off screen hold still.
+ if('IntersectionObserver' in window){var calmer=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('off',!e.isIntersecting)})},{rootMargin:'120px 0px'});[].forEach.call(d.querySelectorAll('main>section'),function(el){calmer.observe(el)})}
+ var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){mark();reach();ticking=false})}kick()},{passive:true});addEventListener('resize',mark);mark();reach();
+ // Plans: the answer picks a plan; the plan and the billing period set the prices and the list.
+ var plans=[].slice.call(d.querySelectorAll('.plan')),picks=[].slice.call(d.querySelectorAll('[data-pick]')),bills=[].slice.call(d.querySelectorAll('[data-bill]')),period='month';
+ function choose(id){plans.forEach(function(p){var on=p.getAttribute('data-plan')===id;p.setAttribute('aria-pressed',on);if(on){d.querySelector('[data-name]').textContent=p.querySelector('.name b').textContent;d.querySelector('[data-edits-line]').textContent=p.getAttribute('data-edits')}});picks.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-pick')===id)})}
+ function bill(to){period=to;bills.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-bill')===to)});plans.forEach(function(p){p.querySelector('[data-price]').textContent=p.getAttribute('data-'+to);p.querySelector('[data-per]').textContent=to==='year'?' / year':' / month'})}
+ plans.forEach(function(p){p.addEventListener('click',function(){choose(p.getAttribute('data-plan'))})});
+ picks.forEach(function(b){b.addEventListener('click',function(){choose(b.getAttribute('data-pick'))})});
+ bills.forEach(function(b){b.addEventListener('click',function(){bill(b.getAttribute('data-bill'))})});
+ // Questions: the rest of the list.
+ var all=d.querySelector('.seeall');if(all)all.addEventListener('click',function(){d.querySelector('.faq').classList.add('all')});
+})();
+</script>
+</body>
 </html>

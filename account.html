@@ -2,16 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://cwnrzrkpjskqfxlnamub.supabase.co; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://js.stripe.com; connect-src https://cwnrzrkpjskqfxlnamub.supabase.co https://api.revenuecat.com https://e.revenue.cat https://api.stripe.com; frame-src https://js.stripe.com https://hooks.stripe.com; style-src 'unsafe-inline'; img-src 'self' data: https:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbf8fc" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0a11" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fcb9ac" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#fcb9ac" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex"><title>Your plan · BatchShoot AI</title>
     <link rel="canonical" href="https://batchshoot.com/account.html">
-    <link rel="icon" type="image/png" href="assets/favicon-32.png">
-    <meta name="description" content="Compare monthly and annual U.S. prices for BatchShoot AI Creator, Pro and Studio. See how many automatic edits each plan includes.">
+    <link rel="icon" type="image/png" href="assets/clip/mark-96.png">
+    <meta name="description" content="Check your BatchShoot AI plan and how many cuts you have left this month.">
     <style>
       @font-face{font-family:Inter;src:url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
       @font-face{font-family:"Geist Mono";src:url("assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -109,19 +109,43 @@
       @media(max-width:560px){.site-nav .link{display:none}.site-nav .brand{font-size:16px;gap:6px}.wrap{width:calc(100% - 28px)}.tier{padding:18px}.btn.small{font-size:14px;padding:0 13px}}
       @media(max-width:380px){.tier{display:flex}.monthly,.yearly{text-align:left}.site-nav .brand svg{display:none}}
       @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-    </style>
+    /* Clip skin, Dec 14 2026 */
+@keyframes clip-gloss{0%,55%{background-position:130% 0,0 0,0 0}100%{background-position:-130% 0,0 0,0 0}}
+html{background:#faf4fb!important;color-scheme:light}
+body{background:none!important;color:#4b4154;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:""!important;display:block!important;position:absolute!important;inset:0 0 auto 0!important;width:auto!important;height:460px!important;z-index:-1!important;pointer-events:none;opacity:.5!important;filter:none!important;transform:none!important;animation:none!important;background:radial-gradient(70% 46% at 12% 6%,rgba(255,255,255,.34),transparent 62%),linear-gradient(165deg,#ff7a52 0%,#f2405c 32%,#b63fd0 66%,#7a4dff 96%)!important;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.5) 42%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.5) 42%,transparent 100%)!important}
+.wm{white-space:nowrap}.wm i{font-style:normal;background:linear-gradient(120deg,#ff7a52,#ee2f55 55%,#7a4dff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+body::after{content:none!important}
+::selection{background:rgba(122,77,255,.22)}
+:focus-visible{outline:3px solid #7a4dff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+:root:root{color-scheme:light;--paper:#faf4fb;--paper-2:#fff;--ink:#1c1522;--ink-2:#4b4154;--ink-3:#7d7386;--line:rgba(60,30,90,.1);--coral:#7a4dff;--red:#7a4dff;--violet:#7a4dff;--grad:linear-gradient(180deg,#9a78ff 0,#7a4dff 48%,#6337e6 100%)}
+.site-header{padding-top:14px}
+.site-nav{gap:8px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:5px 18px 5px 7px;border-radius:999px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(60,30,90,.06),0 1px 2px rgba(28,21,34,.05),0 16px 32px -20px rgba(70,40,120,.4);color:#1c1522!important;font-weight:760;letter-spacing:-.035em;text-decoration:none}
+.brand img{width:38px;height:38px;border-radius:9px;box-shadow:0 0 0 1px rgba(122,77,255,.2),0 7px 14px -7px rgba(122,77,255,.7)}
+.link{color:#4b4154!important;font-weight:560}
+h1{font-weight:780!important;letter-spacing:-.042em!important;text-wrap:balance;padding-bottom:.14em;background:linear-gradient(180deg,#43354f 0,#1c1522 52%,#120d17 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1 .accent,.accent{font-style:normal;padding-bottom:.1em;margin-bottom:-.1em;color:#d02f86;background-image:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.92) 50%,rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,255,255,.3) 0,rgba(255,255,255,0) 46%,rgba(60,0,70,.12) 100%),linear-gradient(100deg,#ff6a45 0,#ee2f55 36%,#b63fd0 70%,#7a4dff 100%);background-size:260% 100%,100% 100%,100% 100%;background-position:130% 0,0 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:clip-gloss 6s cubic-bezier(.2,.8,.2,1) 1.2s infinite}
+.btn{background:linear-gradient(120deg,#f4583f,#e42a50 52%,#b8309c);color:#fff;-webkit-text-fill-color:#fff;border:0;border-radius:999px;text-shadow:0 1px 1px rgba(110,10,50,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,0,60,.2),0 1px 2px rgba(120,10,60,.25),0 16px 28px -12px rgba(238,47,85,.75)}
+.btn::before,.btn::after{content:none!important}
+.tier,.card{border-radius:28px!important;background:#fff;border:0;box-shadow:inset 0 0 0 1px #fff,0 0 0 1px rgba(60,30,90,.07),0 1px 2px rgba(28,21,34,.03),0 28px 44px -36px rgba(70,40,120,.4)}
+.tier::before,.tier::after,.card::before,.card::after{content:none!important}
+main a:not(.btn){color:#6a3df0}
+/* end Clip skin */</style>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to plans</a>
+    <a class="skip" href="#main">Skip to content</a>
     <header class="site-header wrap"><nav class="site-nav" aria-label="Site">
-      <a class="brand" href="./" aria-label="BatchShoot AI home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="30" height="30" aria-hidden="true" focusable="false"><defs><linearGradient id="bsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f4e8f1"/></linearGradient><radialGradient id="bsa" cx="0" cy="0" r=".8"><stop offset="0" stop-color="#ff7a5c" stop-opacity=".2"/><stop offset="1" stop-color="#ff7a5c" stop-opacity="0"/></radialGradient><radialGradient id="bsb" cx="1" cy="1" r=".8"><stop offset="0" stop-color="#7a4dff" stop-opacity=".22"/><stop offset="1" stop-color="#7a4dff" stop-opacity="0"/></radialGradient><linearGradient id="bsm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a66"/><stop offset="1" stop-color="#ee2f55"/></linearGradient><linearGradient id="bst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2031"/><stop offset="1" stop-color="#15171b"/></linearGradient><filter id="bss" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="2.9" stdDeviation="3.1" flood-color="#5a2a7a" flood-opacity=".3"/></filter><filter id="bsu" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="4.5" stdDeviation="5.1" flood-color="#5a2a7a" flood-opacity=".38"/></filter><clipPath id="bsc"><rect width="120" height="120" rx="27"/></clipPath></defs><g clip-path="url(#bsc)"><rect width="120" height="120" fill="url(#bsg)"/><rect width="120" height="120" fill="url(#bsa)"/><rect width="120" height="120" fill="url(#bsb)"/><g transform="rotate(-19 59.44 67.28)" filter="url(#bss)"><rect x="30.32" y="22.48" width="51.52" height="80.64" rx="11.2" fill="#7a4dff"/></g><g transform="rotate(-7 59.44 63.92)" filter="url(#bss)"><rect x="32.56" y="19.12" width="51.52" height="80.64" rx="11.2" fill="url(#bsm)"/></g><g transform="rotate(6 61.68 58.32)"><rect x="37.04" y="15.76" width="53.76" height="82.88" rx="12.32" fill="url(#bst)" filter="url(#bsu)"/><path d="M56.75 44.43 L56.75 69.97 L78.03 57.2 Z" fill="#fff" stroke="#fff" stroke-width="4.93" stroke-linejoin="round"/></g></g><rect x="1" y="1" width="118" height="118" rx="26" fill="none" stroke="#7a4dff" stroke-opacity=".2" stroke-width="2"/></svg>BatchShoot AI</a>
+      <a class="brand" href="./" aria-label="BatchShoot AI home"><img src="assets/clip/mark-256.webp" alt="" width="38" height="38" /><span class="wm">BatchShoot <i>AI</i></span></a>
       <a class="link" href="./#features">Features</a>
       <a class="link" href="support.html">Support</a>
-      <a class="btn small" href="./#beta">Join the beta</a>
+      <a class="btn small" href="https://apps.apple.com/app/apple-store/id6823840814?pt=128096369&amp;ct=website&amp;mt=8">Try for free</a>
     </nav></header>
     <main class="wrap" id="main">
       <h1>Your <span class="accent">BatchShoot plan</span></h1>
-      <p class="lead">Check your subscription and remaining cuts with the email you use in the app.</p>
+      <p class="lead">Sign in with the email you use in the app to start a plan or check the one you have.</p>
       <style>[hidden]{display:none!important}#access{max-width:650px;margin:22px auto 0;padding:20px;overflow-wrap:anywhere}#access input{background:var(--paper-2);color:var(--ink);border:1px solid var(--line);border-radius:14px;font:inherit;padding:12px;width:min(100%,285px)}#access form,#actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}#access #notice{margin-top:12px;line-height:1.45;font-size:15px}.tier button{grid-column:1/-1;margin-top:12px}button{cursor:pointer}button:disabled{cursor:wait;opacity:.7}#who{width:100%}#reset,#refresh,#logout{padding:12px 16px;background:transparent;color:inherit;border:1px solid var(--line);border-radius:32px;font:inherit}#notice{color:var(--ink-2)}#access{margin-bottom:8px}#access .btn{border:none;font-family:inherit}#login input{box-sizing:border-box}</style>
 <section id="access" class="card" aria-label="Your subscription">
 <form id="login" method="post" hidden><input type="email" required id="email" placeholder="BatchShoot account email" aria-label="Account email" autocomplete="email">
@@ -138,33 +162,34 @@
         <article class="card tier" data-plan="creator">
           <h2>Creator</h2>
           <p>For your own feed</p>
-          <p class="quota"><b>150</b> automatic edits a month</p>
+          <p class="quota"><b>150</b> automatic cuts a month</p>
           <div class="monthly"><strong>$19.99</strong> / month<p>Billed monthly</p></div>
           <div class="yearly"><strong>$159.99</strong> / year<p>Save $79.89 a year</p></div>
         </article>
         <article class="card tier" data-plan="pro">
           <h2>Pro</h2>
-          <p>For daily publishing</p>
-          <p class="quota"><b>450</b> automatic edits a month</p>
+          <p>For posting daily</p>
+          <p class="quota"><b>450</b> automatic cuts a month</p>
           <div class="monthly"><strong>$49.99</strong> / month<p>Billed monthly</p></div>
           <div class="yearly"><strong>$399.99</strong> / year<p>Save $199.89 a year</p></div>
         </article>
         <article class="card tier" data-plan="studio">
           <h2>Studio</h2>
-          <p>For multiple accounts</p>
-          <p class="quota"><b>Unlimited</b> automatic edits a month</p>
+          <p>For several accounts</p>
+          <p class="quota"><b>Unlimited</b> automatic cuts a month</p>
           <div class="monthly"><strong>$89.99</strong> / month<p>Billed monthly</p></div>
           <div class="yearly"><strong>$719.99</strong> / year<p>Save $359.89 a year</p></div>
         </article>
         </div>
       </fieldset>
       <div class="details">
-        <p>U.S. prices in USD. Yearly plans are billed in full. Monthly edit allowances reset each month on either billing cycle. Savings compare a year with 12 monthly payments.</p>
-        <p>Web purchases are off during the beta. Manage App Store subscriptions in your Apple account.</p>
+        <p>U.S. prices in USD. Yearly plans are billed in full. Monthly cut allowances reset each month on either billing cycle. Savings compare a year with 12 monthly payments.</p>
+        <p>Stripe processes payments made on this page. Plans renew until canceled. Manage a plan bought here from this page, or an App Store plan in your Apple account.</p>
       </div>
-      <div class="actions"><a class="btn" href="./#beta">Join the iPhone beta</a><a href="support.html#plans">Billing help</a></div>
-      <p class="details">BatchShoot AI is in beta on TestFlight. You can request an invitation without entering payment details.</p>
+      <div class="actions"><a class="btn" href="https://apps.apple.com/app/apple-store/id6823840814?pt=128096369&amp;ct=website&amp;mt=8">Try for free</a><a href="support.html#plans">Billing help</a></div>
+      <p class="details">BatchShoot AI is on the App Store for iPhone, iOS 17 or later.</p>
     </main>
     <footer class="wrap"><a href="./">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms of Use</a></footer>
+  <script src="rc-web.js"></script>
   <script src="account.js"></script></body>
 </html>

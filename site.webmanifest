@@ -1,0 +1,21 @@
+{
+ "name": "BatchShoot AI",
+ "short_name": "BatchShoot",
+ "description": "AI video editor for iPhone",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#faf4fb",
+ "theme_color": "#fb6f58",
+ "icons": [
+  {
+   "src": "/assets/clip/mark-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/assets/clip/mark-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

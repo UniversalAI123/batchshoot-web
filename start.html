@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- The one script on this page is the inline block at the end of <body>. After ANY change to it run
+     python3 ../tools/pin-script-hash.py start.html  or the browser will refuse to run it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-oJyxfCOqX6NpEIaFKZzZGuQcXePMV+v48TnYEV4qC+0='; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+<title>Pick your plan · BatchShoot AI</title>
+<meta name="description" content="Pick a BatchShoot AI plan and start free." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#fb6f58" />
+<link rel="icon" type="image/png" sizes="48x48" href="assets/clip/mark-48.png" />
+<link rel="icon" type="image/png" sizes="96x96" href="assets/clip/mark-96.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+@font-face{font-family:Inter;src:url(assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--sky:radial-gradient(70% 46% at 12% 6%,rgba(255,255,255,.34),transparent 62%),radial-gradient(60% 40% at 92% 44%,rgba(255,255,255,.14),transparent 70%),linear-gradient(165deg,#ff7a52 0%,#f2405c 32%,#b63fd0 66%,#7a4dff 96%);--edge:linear-gradient(140deg,#fff,rgba(190,165,255,.9) 55%,rgba(255,170,140,.75));--glass:linear-gradient(180deg,#fff 0%,#fff 52%,#fdf6fb 100%);--lift:0 24px 40px -26px rgba(120,36,140,.42),0 3px 8px -5px rgba(120,36,140,.16),inset 0 1px 0 #fff,inset 0 -12px 18px -16px rgba(122,77,255,.16);--ground:#faf4fb;--ink:#1c1522;--ink2:#4b4154;--mute:#7d7386;--paper:#fbf8fc;--card:#fff;--line:rgba(60,30,90,.1);--coral:#ff7a5c;--rose:#ee2f55;--violet:#7a4dff;--violet-soft:#efe9ff;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(90% 46% at 50% -8%,rgba(255,122,82,.3),transparent 70%),radial-gradient(70% 40% at 100% 18%,rgba(122,77,255,.2),transparent 72%),#faf6fc;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.col{width:min(520px,calc(100% - 32px));margin-inline:auto;padding:14px 0 190px}
+.rise{opacity:0;animation:rise .7s var(--ease) calc(var(--i,0)*70ms + 80ms) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:5px 18px 5px 7px;border-radius:999px;background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px var(--line),0 14px 26px -18px rgba(90,30,120,.6);font-weight:760;letter-spacing:-.035em;font-size:17px}
+.brand img{width:40px;height:40px;border-radius:9.5px}
+.brand i{font-style:normal;background:linear-gradient(100deg,#f4583f,#b63fd0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.back{padding:12px 6px;font-size:15px;font-weight:640;color:var(--ink2)}
+.head{position:relative;margin-top:26px;padding-right:118px;min-height:112px}
+.head h1{font-size:clamp(36px,9.5vw,50px);font-weight:790;letter-spacing:-.045em;line-height:1.02}
+.head h1 i{font-style:normal;padding-right:.06em;background:linear-gradient(100deg,#f4583f 10%,#e42a50 45%,#9b46ea 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.head p{margin-top:10px;color:var(--ink2);font-size:16.5px}
+.clip{position:absolute;right:-6px;top:-14px;width:132px;transform-origin:50% 90%;filter:drop-shadow(0 18px 16px rgba(90,30,120,.28));animation:bob 4.6s ease-in-out infinite}
+.clip.hop{animation:hop .62s var(--spring)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes hop{0%{transform:translateY(0) scale(1)}28%{transform:translateY(6px) scale(1.06,.9)}58%{transform:translateY(-22px) scale(.96,1.07) rotate(5deg)}100%{transform:translateY(0) scale(1)}}
+.bill{position:relative;display:grid;grid-template-columns:1fr 1fr;margin-top:24px;padding:5px;border-radius:999px;background:#efe8f6;box-shadow:inset 0 1px 2px rgba(60,20,90,.12)}
+.bill::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:#fff;box-shadow:0 8px 16px -9px rgba(60,20,90,.55),0 0 0 1px rgba(255,255,255,.9);transition:transform .45s var(--spring)}
+.bill[data-period=year]::before{transform:translateX(100%)}
+.bill button{position:relative;min-height:46px;border:0;border-radius:999px;background:none;font-size:15.5px;font-weight:720;color:var(--ink2);transition:color .25s}
+.bill button[aria-pressed=true]{color:var(--ink)}
+.bill small{margin-left:7px;padding:2px 8px;border-radius:99px;background:#e6f7ee;color:#147a48;font-size:11.5px;font-weight:800}
+.plan{position:relative;display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:17px 18px;border:0;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 18px 26px -24px rgba(90,30,120,.5);text-align:left;transition:box-shadow .3s var(--ease),transform .35s var(--spring),background .3s}
+.plan:hover{transform:translateY(-2px)}.plan:active{transform:scale(.975)}
+.plan .dot{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px #cfc3dd;transition:box-shadow .3s var(--ease),background .3s}
+.plan .dot svg{width:13px;height:13px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18;stroke-dashoffset:18;transition:stroke-dashoffset .35s var(--ease) .08s}
+.plan .name{flex:1;min-width:0}
+.plan .name b{display:block;font-size:18.5px;font-weight:800;letter-spacing:-.03em}
+.plan .name span{font-size:14.5px;color:var(--mute)}
+.plan .price{display:inline-flex;align-items:baseline;gap:3px;font-size:25px;font-weight:850;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan .price small{font-size:13px;font-weight:600;letter-spacing:0;color:var(--mute)}
+.plan .price b{display:inline-block;font-weight:inherit}
+.plan .price.roll b{animation:roll .44s var(--ease)}
+@keyframes roll{0%{transform:none;opacity:1;filter:blur(0)}45%{transform:translateY(-70%);opacity:0;filter:blur(3px)}55%{transform:translateY(70%);opacity:0;filter:blur(3px)}100%{transform:none;opacity:1;filter:blur(0)}}
+.plan[aria-pressed=true]{background:linear-gradient(180deg,#f6f1ff,#efe9ff);box-shadow:0 0 0 2px var(--violet),0 24px 32px -22px rgba(122,77,255,.85)}
+.plan[aria-pressed=true] .dot{background:var(--violet);box-shadow:inset 0 0 0 2px var(--violet)}
+.plan[aria-pressed=true] .dot svg{stroke-dashoffset:0}
+.plan.pop{animation:pop .5s var(--spring)}
+@keyframes pop{0%{transform:scale(.965)}55%{transform:scale(1.022)}100%{transform:none}}
+.plan .best{position:absolute;right:16px;top:-10px;padding:3px 10px;border-radius:999px;background:linear-gradient(100deg,#7a4dff,#b63fd0);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.1em;box-shadow:0 8px 14px -8px rgba(122,77,255,.9)}
+.gets{margin-top:26px}
+.gets h2{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.gets h2 b{color:var(--violet)}
+.gets ul{display:grid;gap:11px;margin:14px 0 0;padding:0;list-style:none}
+.gets li{position:relative;padding-left:33px;font-size:16px;font-weight:600;line-height:1.38}
+.gets li::before{content:"";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--violet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.6 3.6 7.4-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.gets.swap li{animation:tickin .5s var(--ease) calc(var(--i)*70ms) backwards}
+.gets.swap li::before{animation:tickpop .5s var(--spring) calc(var(--i)*70ms + 60ms) backwards}
+@keyframes tickin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes tickpop{from{transform:scale(0)}to{transform:none}}
+.fine{margin-top:24px;text-align:center;font-size:13.5px;color:var(--mute);line-height:1.55}
+.fine a{text-decoration:underline;text-underline-offset:3px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(250,246,252,0),rgba(250,246,252,.94) 26%,#faf6fc 60%);animation:barup .8s var(--ease) .5s backwards}
+@keyframes barup{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+.bar-in{width:min(520px,100%);margin-inline:auto;text-align:center}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border-radius:999px;font-weight:720;font-size:18px;letter-spacing:-.015em;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#f4583f,#e42a50 52%,#b8309c);color:#fff;text-shadow:0 1px 1px rgba(110,10,50,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(110,0,60,.2),0 1px 2px rgba(120,10,60,.25),0 18px 30px -12px rgba(238,47,85,.8);transition:transform .25s var(--spring)}
+.btn::before{content:"";position:absolute;inset:1px 1px 52% 1px;z-index:-1;border-radius:999px 999px 40% 40%;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.04))}
+.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;z-index:-1;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:sheen 3.6s var(--ease) infinite}
+@keyframes sheen{0%,58%{left:-60%}100%{left:130%}}
+.btn svg{width:20px;height:20px;transition:transform .25s var(--spring)}
+.btn:hover{transform:translateY(-2px) scale(1.015)}.btn:hover svg{transform:translateX(4px)}.btn:active{transform:scale(.97)}
+.then{margin-top:9px;font-size:13.5px;color:var(--ink2);min-height:20px}
+.then b{color:var(--ink)}
+.then.swap{animation:tickin .4s var(--ease)}
+@media(max-width:380px){.head{padding-right:96px}.clip{width:112px}.plan .price{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1}}
+</style>
+</head>
+<body>
+<main class="col">
+ <div class="top rise" style="--i:0"><a class="brand" href="index.html" aria-label="BatchShoot AI home"><img src="assets/clip/mark-96.png" alt="" width="40" height="40" /><span>BatchShoot <i>AI</i></span></a><a class="back" href="index.html#plans">Back</a></div>
+ <header class="head rise" style="--i:1"><h1>Pick your <i>pace.</i></h1><p>Try it free first. Change or cancel anytime.</p><img class="clip" src="assets/clip/cheer.webp" alt="" width="132" height="121" /></header>
+ <div class="bill rise" style="--i:2" data-period="month" role="group" aria-label="Billing period"><button type="button" data-bill="month" aria-pressed="true">Monthly</button><button type="button" data-bill="year" aria-pressed="false">Yearly<small>Save 33%</small></button></div>
+ <div role="group" aria-label="Plans">
+  <button type="button" class="plan rise" style="--i:3" data-plan="creator" data-month="$19.99" data-year="$159.99" aria-pressed="false"><span class="dot"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-8.500"/></svg></span><span class="name"><b>Creator</b><span>150 cuts a month</span></span><span class="price"><b data-price>$19.99</b><small data-per>/ month</small></span></button>
+  <button type="button" class="plan rise" style="--i:4" data-plan="pro" data-month="$49.99" data-year="$399.99" aria-pressed="true"><span class="best">FOR DAILY POSTING</span><span class="dot"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-8.500"/></svg></span><span class="name"><b>Pro</b><span>450 cuts a month</span></span><span class="price"><b data-price>$49.99</b><small data-per>/ month</small></span></button>
+  <button type="button" class="plan rise" style="--i:5" data-plan="studio" data-month="$89.99" data-year="$719.99" aria-pressed="false"><span class="dot"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-8.500"/></svg></span><span class="name"><b>Studio</b><span>Unlimited cuts</span></span><span class="price"><b data-price>$89.99</b><small data-per>/ month</small></span></button>
+ </div>
+ <section class="gets rise" style="--i:6" aria-live="polite"><h2><b data-name>Pro</b> includes</h2>
+  <ul><li style="--i:0" data-cuts>450 automatic cuts a month</li><li style="--i:1">Batches of 30, captions, the camera and the editor</li><li style="--i:2">No watermark on your videos</li><li style="--i:3">Only the first cut of a video counts</li></ul>
+ </section>
+ <p class="fine rise" style="--i:7">For iPhone. One free trial per account. U.S. prices in USD.<br /><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="support.html#plans">Billing help</a></p>
+</main>
+<div class="bar"><div class="bar-in">
+ <a class="btn" data-go href="https://apps.apple.com/app/apple-store/id6823840814?pt=128096369&amp;ct=website-start&amp;mt=8"><span data-cta>Start 3-day free trial</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ <p class="then" data-then>Eligible new subscribers get 3 days free, then $49.99 a month.</p>
+</div></div>
+<script>
+(function(){
+ // TRIAL_DAYS is the free trial length shown here. CHECKOUT is the web checkout address: while it is empty the
+ // button opens the App Store and the trial starts in the app; once web checkout is live, set it and the button
+ // goes there with the chosen plan, and the line under it names the first billing date.
+ var TRIAL_DAYS=3,CHECKOUT='';
+ var d=document,period='month',chosen='pro';
+ var plans=[].slice.call(d.querySelectorAll('.plan')),bills=[].slice.call(d.querySelectorAll('[data-bill]'));
+ var clip=d.querySelector('.clip'),gets=d.querySelector('.gets'),then=d.querySelector('[data-then]'),go=d.querySelector('[data-go]');
+ function again(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
+ function line(){
+  var p=d.querySelector('.plan[data-plan="'+chosen+'"]'),price=p.getAttribute('data-'+period),per=period==='year'?'a year':'a month';
+  d.querySelector('[data-cta]').textContent='Start '+TRIAL_DAYS+'-day free trial';
+  if(CHECKOUT){
+   var on=new Date(Date.now()+TRIAL_DAYS*864e5).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+   then.innerHTML='<b>$0 today.</b> Then '+price+' '+per+' from '+on+' unless you cancel.';
+   go.setAttribute('href',CHECKOUT+'?plan='+chosen+'&period='+period);
+  }else then.textContent='Eligible new subscribers get '+TRIAL_DAYS+' days free, then '+price+' '+per+'.';
+ }
+ function choose(id,quiet){
+  chosen=id;
+  plans.forEach(function(p){var on=p.getAttribute('data-plan')===id;p.setAttribute('aria-pressed',on);if(on){
+   d.querySelector('[data-name]').textContent=p.querySelector('.name b').textContent;
+   var cuts=p.querySelector('.name span').textContent;d.querySelector('[data-cuts]').textContent=/^Unlimited/.test(cuts)?'Unlimited automatic cuts':cuts.replace(' cuts',' automatic cuts');
+   if(!quiet)again(p,'pop')}});
+  line();if(!quiet){again(clip,'hop');again(gets,'swap');again(then,'swap')}
+ }
+ function bill(to){
+  if(to===period)return;period=to;d.querySelector('.bill').setAttribute('data-period',to);
+  bills.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-bill')===to)});
+  plans.forEach(function(p,i){var price=p.querySelector('.price');setTimeout(function(){again(price,'roll');setTimeout(function(){
+   p.querySelector('[data-price]').textContent=p.getAttribute('data-'+to);p.querySelector('[data-per]').textContent=to==='year'?'/ year':'/ month'},200)},i*60)});
+  line();again(clip,'hop');again(then,'swap');
+ }
+ plans.forEach(function(p){p.addEventListener('click',function(){choose(p.getAttribute('data-plan'))})});
+ bills.forEach(function(b){b.addEventListener('click',function(){bill(b.getAttribute('data-bill'))})});
+ clip.addEventListener('animationend',function(e){if(e.animationName==='hop')clip.classList.remove('hop')});
+ var q=/[?&]plan=(creator|pro|studio)\b/.exec(location.search);choose(q?q[1]:'pro',true);
+ if(/[?&]period=year\b/.test(location.search))bill('year');
+})();
+</script>
+</body>
+</html>
