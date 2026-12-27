@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <!-- The one script on this page is the inline block at the end of <body>. After ANY change to it run
      python3 ../tools/pin-script-hash.py start.html  or the browser will refuse to run it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-uQ8l+NnVWllc4ZtNqMUWJ94DTO7Lwxo9DoTB828tSd8=' 'self'; connect-src https://us.i.posthog.com; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-0o7m9qxEmgUkuCCPw/+n5Zu/1+HXxUKyaekhMrmhEIk=' 'self'; connect-src https://us.i.posthog.com; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'" />
 <title>Pick your plan · BatchShoot AI</title>
-<meta name="description" content="Pick a BatchShoot AI plan and start free." />
+<meta name="description" content="Preview BatchShoot AI plans for iPhone." />
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#fb6f58" />
 <link rel="icon" type="image/png" sizes="48x48" href="assets/clip/mark-48.png" />
@@ -96,7 +96,7 @@ h1,h2,p{margin:0}
 <body>
 <main class="col">
  <div class="top rise" style="--i:0"><a class="brand" href="index.html" aria-label="BatchShoot AI home"><img src="assets/clip/mark-96.png" alt="" width="40" height="40" /><span>BatchShoot <i>AI</i></span></a><a class="back" href="index.html#plans">Back</a></div>
- <header class="head rise" style="--i:1"><h1>Pick your <i>pace.</i></h1><p>Try it free first. Change or cancel anytime.</p><img class="clip" src="assets/clip/cheer.webp" alt="" width="132" height="121" /></header>
+ <header class="head rise" style="--i:1"><h1>Pick your <i>pace.</i></h1><p>Plan preview during testing.</p><img class="clip" src="assets/clip/cheer.webp" alt="" width="132" height="121" /></header>
  <div class="bill rise" style="--i:2" data-period="month" role="group" aria-label="Billing period"><button type="button" data-bill="month" aria-pressed="true">Monthly</button><button type="button" data-bill="year" aria-pressed="false">Yearly<small>Save 33%</small></button></div>
  <div role="group" aria-label="Plans">
   <button type="button" class="plan rise" style="--i:3" data-plan="creator" data-month="$19.99" data-year="$159.99" aria-pressed="false"><span class="dot"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-8.500"/></svg></span><span class="name"><b>Creator</b><span>150 cuts a month</span></span><span class="price"><b data-price>$19.99</b><small data-per>/ month</small></span></button>
@@ -106,30 +106,22 @@ h1,h2,p{margin:0}
  <section class="gets rise" style="--i:6" aria-live="polite"><h2><b data-name>Pro</b> includes</h2>
   <ul><li style="--i:0" data-cuts>450 automatic cuts a month</li><li style="--i:1">Batches of 30, captions, the camera and the editor</li><li style="--i:2">No watermark on your videos</li><li style="--i:3">Only the first cut of a video counts</li></ul>
  </section>
- <p class="fine rise" style="--i:7">For iPhone. One free trial per account. U.S. prices in USD.<br /><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="support.html#plans">Billing help</a></p>
+ <p class="fine rise" style="--i:7">For iPhone. U.S. prices in USD.<br /><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="support.html#plans">Billing help</a></p>
 </main>
 <div class="bar"><div class="bar-in">
- <a class="btn" data-go href="https://apps.apple.com/app/apple-store/id6823840814?pt=128096369&amp;ct=website-start&amp;mt=8"><span data-cta>Start 3-day free trial</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
- <p class="then" data-then><b>$0 today</b> for eligible new subscribers. Then $49.99 a month after 3 days.</p>
+ <a class="btn" href="support.html#plans"><span>Plan questions</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ <p class="then" data-then>Purchases are unavailable during testing.</p>
 </div></div>
 <script>
 (function(){
- // TRIAL_DAYS is the free trial length shown here. CHECKOUT is the web checkout address: while it is empty the
- // button opens the App Store and the trial starts in the app; once web checkout is live, set it and the button
- // goes there with the chosen plan, and the line under it names the first billing date.
- var TRIAL_DAYS=3,CHECKOUT='';
+ // Plan preview only. No checkout route during testing.
  var d=document,period='month',chosen='pro';
  var plans=[].slice.call(d.querySelectorAll('.plan')),bills=[].slice.call(d.querySelectorAll('[data-bill]'));
- var clip=d.querySelector('.clip'),gets=d.querySelector('.gets'),then=d.querySelector('[data-then]'),go=d.querySelector('[data-go]');
+ var clip=d.querySelector('.clip'),gets=d.querySelector('.gets'),then=d.querySelector('[data-then]');
  function again(el,cls){el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls)}
  function line(){
   var p=d.querySelector('.plan[data-plan="'+chosen+'"]'),price=p.getAttribute('data-'+period),per=period==='year'?'a year':'a month';
-  d.querySelector('[data-cta]').textContent='Start '+TRIAL_DAYS+'-day free trial';
-  if(CHECKOUT){
-   var on=new Date(Date.now()+TRIAL_DAYS*864e5).toLocaleDateString('en-US',{month:'short',day:'numeric'});
-   then.innerHTML='<b>$0 today.</b> Then '+price+' '+per+' from '+on+' unless you cancel.';
-   go.setAttribute('href',CHECKOUT+'?plan='+chosen+'&period='+period);
-  }else then.innerHTML='<b>$0 today</b> for eligible new subscribers. Then '+price+' '+per+' after '+TRIAL_DAYS+' days.';
+  then.textContent=price+' '+per+'. Purchases are unavailable during testing.';
  }
  function choose(id,quiet){
   chosen=id;
